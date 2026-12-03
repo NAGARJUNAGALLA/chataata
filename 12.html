@@ -557,17 +557,17 @@
     .send-btn:active { transform: scale(0.95); }
     .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* === STATUS TAB === */
-    .status-list-wrap {
+    /* === FAVOURITE SONGS TAB === */
+    .songs-list-wrap {
       flex: 1;
       overflow-y: auto;
-      padding: 12px;
+      padding: 12px 12px 84px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .status-section-label {
+    .songs-section-label {
       font-size: 0.8rem;
       font-weight: 700;
       color: #54656f;
@@ -576,7 +576,7 @@
       padding: 4px 2px;
     }
 
-    .status-card {
+    .song-card {
       background: #ffffff;
       border-radius: 12px;
       padding: 10px 12px;
@@ -585,53 +585,63 @@
       gap: 12px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
       cursor: pointer;
+      transition: transform 0.12s ease;
     }
 
-    .status-thumb-wrap {
+    .song-card:active {
+      transform: scale(0.99);
+    }
+
+    .song-thumb-wrap {
       position: relative;
-      width: 68px;
-      height: 48px;
+      width: 72px;
+      height: 50px;
       border-radius: 8px;
       overflow: hidden;
-      border: 2.5px solid #00a884;
+      border: 2px solid #00a884;
       flex-shrink: 0;
       background: #111b21;
     }
 
-    .status-thumb-wrap img {
+    .song-thumb-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .status-info {
+    .song-play-badge {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .song-info {
       flex: 1;
       min-width: 0;
     }
 
-    .status-author {
+    .song-title {
       font-weight: 700;
       color: #111b21;
       font-size: 0.98rem;
-    }
-
-    .status-caption {
-      font-size: 0.85rem;
-      color: #54656f;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .song-sub {
+      font-size: 0.82rem;
+      color: #54656f;
       margin-top: 2px;
     }
 
-    .status-time {
-      font-size: 0.72rem;
-      color: #667781;
-      margin-top: 2px;
-    }
-
-    .status-empty {
+    .songs-empty {
       background: rgba(255, 255, 255, 0.85);
       border-radius: 12px;
       padding: 20px;
@@ -640,7 +650,7 @@
       font-size: 0.92rem;
     }
 
-    .status-fab {
+    .songs-fab {
       position: fixed;
       right: 18px;
       bottom: 22px;
@@ -659,11 +669,11 @@
       z-index: 20;
     }
 
-    .status-fab.visible {
+    .songs-fab.visible {
       display: flex;
     }
 
-    /* === STATUS COMPOSER MODAL & FULLSCREEN VIEWER === */
+    /* === ADD SONG MODAL === */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -730,96 +740,124 @@
       color: #ffffff;
     }
 
-    .status-viewer {
+    /* === SONG POPUP PLAYER MODAL === */
+    .song-popup-backdrop {
       position: fixed;
       inset: 0;
-      background: #0b141a;
-      color: #ffffff;
+      background: rgba(0, 0, 0, 0.78);
       display: none;
-      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
       z-index: 80;
-      padding: 12px;
     }
 
-    .status-viewer.open {
+    .song-popup-backdrop.open {
       display: flex;
     }
 
-    .viewer-progress-bar {
+    .song-popup-card {
       width: 100%;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .viewer-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #ffffff;
-      transition: width 0.2s linear;
-    }
-
-    .viewer-top {
+      max-width: 460px;
+      background: #111b21;
+      color: #e9edef;
+      border-radius: 16px;
+      padding: 14px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .popup-header {
+      display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .viewer-author {
-      font-weight: 600;
-      font-size: 1rem;
+    .popup-song-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
     }
 
-    .viewer-controls {
+    .popup-song-meta {
+      font-size: 0.78rem;
+      color: #8696a0;
+      margin-top: 2px;
+    }
+
+    .popup-controls-top {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
-    .viewer-mute-btn {
+    .popup-mute-btn {
       background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
       border: none;
       border-radius: 16px;
       padding: 5px 10px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .viewer-close {
+    .popup-close-btn {
       background: none;
       border: none;
-      color: #ffffff;
-      font-size: 1.6rem;
+      color: #e9edef;
+      font-size: 1.55rem;
+      line-height: 1;
       cursor: pointer;
-      padding: 0 6px;
+      padding: 0 4px;
     }
 
-    .viewer-player-wrap {
+    .popup-player-box {
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #000000;
       border-radius: 10px;
       overflow: hidden;
-      margin: auto 0;
     }
 
-    .viewer-player-wrap iframe {
+    .popup-player-box iframe,
+    .popup-player-box > div {
       width: 100%;
       height: 100%;
       border: 0;
+      display: block;
     }
 
-    .viewer-caption {
-      text-align: center;
-      padding: 14px 10px 24px;
-      font-size: 1rem;
-      color: #e9edef;
+    .popup-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .popup-progress-bg {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .popup-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #00a884;
+      transition: width 0.25s linear;
+    }
+
+    .popup-time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #8696a0;
     }
   </style>
 </head>
@@ -874,7 +912,7 @@
         <div class="avatar">G</div>
         <div class="chat-meta">
           <div class="chat-title">A & A</div>
-          <div id="statusLine" class="chat-status">Swipe right on a message to reply</div>
+          <div class="chat-status">Swipe right on a message to reply</div>
         </div>
       </div>
 
@@ -892,8 +930,8 @@
     <!-- TABS -->
     <nav class="tab-bar" role="tablist">
       <button id="tabChatsBtn" class="tab-btn active" type="button" role="tab" aria-selected="true">Chats</button>
-      <button id="tabStatusBtn" class="tab-btn" type="button" role="tab" aria-selected="false">
-        Status <span id="statusCountBadge" class="tab-badge">0</span>
+      <button id="tabSongsBtn" class="tab-btn" type="button" role="tab" aria-selected="false">
+        Songs <span id="songsCountBadge" class="tab-badge">0</span>
       </button>
     </nav>
 
@@ -932,46 +970,57 @@
       </form>
     </div>
 
-    <!-- STATUS TAB VIEW -->
-    <div id="statusView" class="tab-view">
-      <div id="statusList" class="status-list-wrap">
-        <div class="status-section-label">YouTube Video Statuses</div>
-        <div id="statusCardsContainer"></div>
+    <!-- FAVOURITE YOUTUBE SONGS TAB VIEW -->
+    <div id="songsView" class="tab-view">
+      <div id="songsList" class="songs-list-wrap">
+        <div class="songs-section-label">Favourite YouTube Songs</div>
+        <div id="songsCardsContainer"></div>
       </div>
-      <button id="addStatusFab" class="status-fab" type="button" title="Add YouTube Status" aria-label="Add YouTube Status">+</button>
+      <button id="addSongFab" class="songs-fab" type="button" title="Add Favourite Song" aria-label="Add Favourite Song">+</button>
     </div>
   </div>
 
-  <!-- ADD YOUTUBE STATUS MODAL -->
-  <div id="statusModal" class="modal-backdrop">
+  <!-- ADD FAVOURITE SONG MODAL -->
+  <div id="songModal" class="modal-backdrop">
     <div class="modal-card">
-      <h3>Post YouTube Video Status</h3>
-      <input id="statusYtInput" type="url" placeholder="Paste YouTube video or Shorts URL" />
-      <input id="statusCaptionInput" type="text" placeholder="Optional caption" />
+      <h3>Add Favourite YouTube Song</h3>
+      <input id="songYtInput" type="url" placeholder="Paste YouTube song or Shorts URL" />
+      <input id="songTitleInput" type="text" placeholder="Song title (optional)" />
       <div class="modal-actions">
-        <button id="cancelStatusBtn" class="btn-secondary" type="button">Cancel</button>
-        <button id="publishStatusBtn" class="btn-primary" type="button">Post Status</button>
+        <button id="cancelSongBtn" class="btn-secondary" type="button">Cancel</button>
+        <button id="publishSongBtn" class="btn-primary" type="button">Add Song</button>
       </div>
     </div>
   </div>
 
-  <!-- FULLSCREEN STATUS VIEWER -->
-  <div id="statusViewer" class="status-viewer">
-    <div class="viewer-progress-bar">
-      <div id="viewerProgressFill" class="viewer-progress-fill"></div>
-    </div>
-    <div class="viewer-top">
-      <div>
-        <div id="viewerAuthor" class="viewer-author"></div>
-        <div id="viewerTime" class="time" style="color:#8696a0;"></div>
+  <!-- FULL-SONG AUTOPLAY POPUP -->
+  <div id="songPopup" class="song-popup-backdrop">
+    <div class="song-popup-card">
+      <div class="popup-header">
+        <div>
+          <div id="popupSongTitle" class="popup-song-title"></div>
+          <div id="popupSongMeta" class="popup-song-meta"></div>
+        </div>
+        <div class="popup-controls-top">
+          <button id="popupMuteBtn" class="popup-mute-btn" type="button">Sound On</button>
+          <button id="closePopupBtn" class="popup-close-btn" type="button" aria-label="Close player">&times;</button>
+        </div>
       </div>
-      <div class="viewer-controls">
-        <button id="toggleMuteBtn" class="viewer-mute-btn" type="button">Muted (Tap for Sound)</button>
-        <button id="closeViewerBtn" class="viewer-close" type="button" aria-label="Close status">&times;</button>
+
+      <div id="popupPlayerBox" class="popup-player-box">
+        <div id="ytPopupMount"></div>
+      </div>
+
+      <div class="popup-progress-wrap">
+        <div class="popup-progress-bg">
+          <div id="popupProgressFill" class="popup-progress-fill"></div>
+        </div>
+        <div class="popup-time-row">
+          <span id="popupElapsed">0:00</span>
+          <span id="popupDuration">Full Song</span>
+        </div>
       </div>
     </div>
-    <div id="viewerPlayerWrap" class="viewer-player-wrap"></div>
-    <div id="viewerCaption" class="viewer-caption"></div>
   </div>
 
   <script>
@@ -992,10 +1041,10 @@
     const lockBtn = document.getElementById("lockBtn");
 
     const tabChatsBtn = document.getElementById("tabChatsBtn");
-    const tabStatusBtn = document.getElementById("tabStatusBtn");
+    const tabSongsBtn = document.getElementById("tabSongsBtn");
     const chatsView = document.getElementById("chatsView");
-    const statusView = document.getElementById("statusView");
-    const statusCountBadge = document.getElementById("statusCountBadge");
+    const songsView = document.getElementById("songsView");
+    const songsCountBadge = document.getElementById("songsCountBadge");
 
     const chatEl = document.getElementById("chat");
     const formEl = document.getElementById("chatForm");
@@ -1008,33 +1057,49 @@
     const replyBannerText = document.getElementById("replyBannerText");
     const cancelReplyBtn = document.getElementById("cancelReplyBtn");
 
-    const statusCardsContainer = document.getElementById("statusCardsContainer");
-    const addStatusFab = document.getElementById("addStatusFab");
-    const statusModal = document.getElementById("statusModal");
-    const statusYtInput = document.getElementById("statusYtInput");
-    const statusCaptionInput = document.getElementById("statusCaptionInput");
-    const cancelStatusBtn = document.getElementById("cancelStatusBtn");
-    const publishStatusBtn = document.getElementById("publishStatusBtn");
+    const songsCardsContainer = document.getElementById("songsCardsContainer");
+    const addSongFab = document.getElementById("addSongFab");
+    const songModal = document.getElementById("songModal");
+    const songYtInput = document.getElementById("songYtInput");
+    const songTitleInput = document.getElementById("songTitleInput");
+    const cancelSongBtn = document.getElementById("cancelSongBtn");
+    const publishSongBtn = document.getElementById("publishSongBtn");
 
-    const statusViewer = document.getElementById("statusViewer");
-    const viewerAuthor = document.getElementById("viewerAuthor");
-    const viewerTime = document.getElementById("viewerTime");
-    const viewerPlayerWrap = document.getElementById("viewerPlayerWrap");
-    const viewerCaption = document.getElementById("viewerCaption");
-    const viewerProgressFill = document.getElementById("viewerProgressFill");
-    const toggleMuteBtn = document.getElementById("toggleMuteBtn");
-    const closeViewerBtn = document.getElementById("closeViewerBtn");
+    const songPopup = document.getElementById("songPopup");
+    const popupSongTitle = document.getElementById("popupSongTitle");
+    const popupSongMeta = document.getElementById("popupSongMeta");
+    const popupMuteBtn = document.getElementById("popupMuteBtn");
+    const closePopupBtn = document.getElementById("closePopupBtn");
+    const popupProgressFill = document.getElementById("popupProgressFill");
+    const popupElapsed = document.getElementById("popupElapsed");
+    const popupDuration = document.getElementById("popupDuration");
 
     let enteredPin = "";
     let isUnlocked = false;
     let renderedCount = 0;
     let pollTimer = null;
     let activeReply = null;
-    let statuses = [];
+    let favoriteSongs = [];
 
-    let viewerTimer = null;
-    let activeViewerIndex = -1;
-    let viewerMuted = true;
+    // YouTube IFrame API popup player state
+    let ytApiReady = false;
+    let ytPlayer = null;
+    let progressPollTimer = null;
+    let popupMuted = false;
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytApiReady = true;
+    };
+
+    (function loadYouTubeIframeApi() {
+      if (window.YT && window.YT.Player) {
+        ytApiReady = true;
+        return;
+      }
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    })();
 
     // === LOCK SCREEN ===
     function renderPinDots(isError = false) {
@@ -1119,16 +1184,16 @@
     function switchTab(tabName) {
       const isChats = tabName === "chats";
       tabChatsBtn.classList.toggle("active", isChats);
-      tabStatusBtn.classList.toggle("active", !isChats);
+      tabSongsBtn.classList.toggle("active", !isChats);
       tabChatsBtn.setAttribute("aria-selected", String(isChats));
-      tabStatusBtn.setAttribute("aria-selected", String(!isChats));
+      tabSongsBtn.setAttribute("aria-selected", String(!isChats));
       chatsView.classList.toggle("active", isChats);
-      statusView.classList.toggle("active", !isChats);
-      addStatusFab.classList.toggle("visible", !isChats);
+      songsView.classList.toggle("active", !isChats);
+      addSongFab.classList.toggle("visible", !isChats);
     }
 
     tabChatsBtn.addEventListener("click", () => switchTab("chats"));
-    tabStatusBtn.addEventListener("click", () => switchTab("status"));
+    tabSongsBtn.addEventListener("click", () => switchTab("songs"));
 
     // === AUTO-RESIZE TEXTAREA (ENTER = NEW LINE) ===
     function autoResizeInput() {
@@ -1187,12 +1252,13 @@
       };
     }
 
-    function parseStatusPayload(rawText) {
-      const match = rawText.match(/^⟦status:([a-zA-Z0-9_-]{11})\|([^\n⟧]*)⟧$/);
+    // Supports both ⟦song:ID|Title⟧ and legacy ⟦status:ID|Title⟧ entries
+    function parseSongPayload(rawText) {
+      const match = rawText.match(/^⟦(?:song|status):([a-zA-Z0-9_-]{11})\|([^\n⟧]*)⟧$/);
       if (!match) return null;
       return {
         ytId: match[1],
-        caption: match[2] || ""
+        title: match[2] || "YouTube Song"
       };
     }
 
@@ -1287,12 +1353,19 @@
       });
     }
 
-    // === CHAT & STATUS RENDERING ===
+    // === CHAT & FAVOURITE SONGS ===
     function getYouTubeId(text) {
       const match = text.match(
         /(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i
       );
       return match ? match[1] : null;
+    }
+
+    function formatTimeSec(totalSec) {
+      if (!totalSec || !isFinite(totalSec) || totalSec < 0) return "0:00";
+      const mins = Math.floor(totalSec / 60);
+      const secs = Math.floor(totalSec % 60);
+      return `${mins}:${String(secs).padStart(2, "0")}`;
     }
 
     function buildMessageText(text) {
@@ -1316,146 +1389,194 @@
       return container;
     }
 
-    function renderStatusList() {
-      statusCountBadge.textContent = String(statuses.length);
-      statusCardsContainer.innerHTML = "";
+    function renderSongsList() {
+      songsCountBadge.textContent = String(favoriteSongs.length);
+      songsCardsContainer.innerHTML = "";
 
-      if (!statuses.length) {
+      if (!favoriteSongs.length) {
         const empty = document.createElement("div");
-        empty.className = "status-empty";
-        empty.textContent = "No YouTube statuses yet. Tap + to post one.";
-        statusCardsContainer.appendChild(empty);
+        empty.className = "songs-empty";
+        empty.textContent = "No favourite songs yet. Tap + to add a YouTube song.";
+        songsCardsContainer.appendChild(empty);
         return;
       }
 
-      statuses.forEach((st, idx) => {
+      favoriteSongs.forEach((song) => {
         const card = document.createElement("div");
-        card.className = "status-card";
+        card.className = "song-card";
 
         const thumbWrap = document.createElement("div");
-        thumbWrap.className = "status-thumb-wrap";
+        thumbWrap.className = "song-thumb-wrap";
+
         const img = document.createElement("img");
-        img.src = `https://img.youtube.com/vi/${st.ytId}/hqdefault.jpg`;
-        img.alt = `${st.author}'s status`;
+        img.src = `https://img.youtube.com/vi/${song.ytId}/hqdefault.jpg`;
+        img.alt = song.title;
         img.loading = "lazy";
+
+        const playBadge = document.createElement("div");
+        playBadge.className = "song-play-badge";
+        playBadge.textContent = "▶";
+
         thumbWrap.appendChild(img);
+        thumbWrap.appendChild(playBadge);
 
         const info = document.createElement("div");
-        info.className = "status-info";
+        info.className = "song-info";
 
-        const authorEl = document.createElement("div");
-        authorEl.className = "status-author";
-        authorEl.textContent = st.author;
+        const titleEl = document.createElement("div");
+        titleEl.className = "song-title";
+        titleEl.textContent = song.title || "YouTube Song";
 
-        const capEl = document.createElement("div");
-        capEl.className = "status-caption";
-        capEl.textContent = st.caption || "YouTube Video Status";
+        const subEl = document.createElement("div");
+        subEl.className = "song-sub";
+        subEl.textContent = `Added by ${song.author}${song.timestamp ? " · " + song.timestamp : ""}`;
 
-        const timeEl = document.createElement("div");
-        timeEl.className = "status-time";
-        timeEl.textContent = st.timestamp;
-
-        info.appendChild(authorEl);
-        info.appendChild(capEl);
-        info.appendChild(timeEl);
+        info.appendChild(titleEl);
+        info.appendChild(subEl);
 
         card.appendChild(thumbWrap);
         card.appendChild(info);
-        card.addEventListener("click", () => openStatusViewer(idx, true));
-        statusCardsContainer.appendChild(card);
+        card.addEventListener("click", () => openSongPopup(song));
+        songsCardsContainer.appendChild(card);
       });
     }
 
-    function loadStatusPlayer(ytId, muted) {
-      viewerPlayerWrap.innerHTML = "";
-      const muteParam = muted ? "&mute=1" : "&mute=0";
-      const iframe = document.createElement("iframe");
-      iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1${muteParam}&playsinline=1&rel=0`;
-      iframe.title = "Status YouTube Player";
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      iframe.allowFullscreen = true;
-      viewerPlayerWrap.appendChild(iframe);
-      toggleMuteBtn.textContent = muted ? "Muted (Tap for Sound)" : "Sound On";
-    }
-
-    function openStatusViewer(index, resetMuteToAutoplaySafe = true) {
-      const item = statuses[index];
-      if (!item) return;
-
-      activeViewerIndex = index;
-      if (resetMuteToAutoplaySafe) {
-        viewerMuted = true;
-      }
-
-      clearInterval(viewerTimer);
-      viewerAuthor.textContent = item.author;
-      viewerTime.textContent = item.timestamp;
-      viewerCaption.textContent = item.caption;
-      loadStatusPlayer(item.ytId, viewerMuted);
-
-      statusViewer.classList.add("open");
-
-      const durationMs = 30000;
-      const start = Date.now();
-      viewerProgressFill.style.width = "0%";
-
-      viewerTimer = setInterval(() => {
-        const elapsed = Date.now() - start;
-        const pct = Math.min((elapsed / durationMs) * 100, 100);
-        viewerProgressFill.style.width = `${pct}%`;
-        if (elapsed >= durationMs) {
-          clearInterval(viewerTimer);
-          if (index + 1 < statuses.length) {
-            openStatusViewer(index + 1, false);
-          } else {
-            closeStatusViewer();
-          }
+    function startSongProgressPolling() {
+      clearInterval(progressPollTimer);
+      progressPollTimer = setInterval(() => {
+        if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function" || typeof ytPlayer.getDuration !== "function") {
+          return;
         }
-      }, 200);
+        const cur = ytPlayer.getCurrentTime() || 0;
+        const dur = ytPlayer.getDuration() || 0;
+        popupElapsed.textContent = formatTimeSec(cur);
+        if (dur > 0) {
+          popupDuration.textContent = formatTimeSec(dur);
+          popupProgressFill.style.width = `${Math.min((cur / dur) * 100, 100)}%`;
+        }
+      }, 300);
     }
 
-    toggleMuteBtn.addEventListener("click", () => {
-      if (activeViewerIndex < 0 || !statuses[activeViewerIndex]) return;
-      viewerMuted = !viewerMuted;
-      loadStatusPlayer(statuses[activeViewerIndex].ytId, viewerMuted);
-    });
-
-    function closeStatusViewer() {
-      clearInterval(viewerTimer);
-      activeViewerIndex = -1;
-      viewerPlayerWrap.innerHTML = "";
-      statusViewer.classList.remove("open");
+    function destroySongPlayer() {
+      clearInterval(progressPollTimer);
+      progressPollTimer = null;
+      if (ytPlayer && typeof ytPlayer.destroy === "function") {
+        ytPlayer.destroy();
+      }
+      ytPlayer = null;
+      const box = document.getElementById("popupPlayerBox");
+      box.innerHTML = '<div id="ytPopupMount"></div>';
     }
 
-    closeViewerBtn.addEventListener("click", closeStatusViewer);
+    function openSongPopup(song) {
+      destroySongPlayer();
+      popupMuted = false;
+      popupMuteBtn.textContent = "Sound On";
+      popupSongTitle.textContent = song.title || "YouTube Song";
+      popupSongMeta.textContent = `Added by ${song.author}${song.timestamp ? " · " + song.timestamp : ""}`;
+      popupProgressFill.style.width = "0%";
+      popupElapsed.textContent = "0:00";
+      popupDuration.textContent = "Loading length...";
 
-    addStatusFab.addEventListener("click", () => {
-      statusYtInput.value = "";
-      statusCaptionInput.value = "";
-      statusModal.classList.add("open");
-      statusYtInput.focus();
-    });
+      songPopup.classList.add("open");
 
-    cancelStatusBtn.addEventListener("click", () => {
-      statusModal.classList.remove("open");
-    });
+      const mountFallbackIframe = (muted) => {
+        const box = document.getElementById("popupPlayerBox");
+        box.innerHTML = "";
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube.com/embed/${song.ytId}?autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0`;
+        iframe.title = song.title;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        box.appendChild(iframe);
+      };
 
-    publishStatusBtn.addEventListener("click", async () => {
-      const ytId = getYouTubeId(statusYtInput.value.trim());
-      if (!ytId) {
-        alert("Please enter a valid YouTube watch, Shorts, or youtu.be link.");
+      if (!ytApiReady || !window.YT || !window.YT.Player) {
+        mountFallbackIframe(false);
         return;
       }
-      const caption = statusCaptionInput.value.trim().replace(/[|⟦⟧\n\r]/g, " ");
-      const sender = userInput.value.trim() || "Anonymous";
-      const payload = `⟦status:${ytId}|${caption}⟧`;
 
-      publishStatusBtn.disabled = true;
+      ytPlayer = new window.YT.Player("ytPopupMount", {
+        videoId: song.ytId,
+        playerVars: {
+          autoplay: 1,
+          mute: 0,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: (event) => {
+            event.target.unMute();
+            event.target.playVideo();
+            const dur = event.target.getDuration();
+            if (dur > 0) {
+              popupDuration.textContent = formatTimeSec(dur);
+            }
+            startSongProgressPolling();
+          },
+          onStateChange: (event) => {
+            if (event.data === window.YT.PlayerState.PLAYING) {
+              const dur = event.target.getDuration();
+              if (dur > 0) popupDuration.textContent = formatTimeSec(dur);
+              startSongProgressPolling();
+            } else if (event.data === window.YT.PlayerState.ENDED) {
+              const dur = event.target.getDuration() || 0;
+              popupProgressFill.style.width = "100%";
+              popupElapsed.textContent = formatTimeSec(dur);
+              clearInterval(progressPollTimer);
+            }
+          }
+        }
+      });
+    }
+
+    popupMuteBtn.addEventListener("click", () => {
+      popupMuted = !popupMuted;
+      popupMuteBtn.textContent = popupMuted ? "Muted (Tap for Sound)" : "Sound On";
+      if (ytPlayer && typeof ytPlayer.mute === "function" && typeof ytPlayer.unMute === "function") {
+        if (popupMuted) {
+          ytPlayer.mute();
+        } else {
+          ytPlayer.unMute();
+          ytPlayer.playVideo();
+        }
+      }
+    });
+
+    function closeSongPopup() {
+      destroySongPlayer();
+      songPopup.classList.remove("open");
+    }
+
+    closePopupBtn.addEventListener("click", closeSongPopup);
+
+    addSongFab.addEventListener("click", () => {
+      songYtInput.value = "";
+      songTitleInput.value = "";
+      songModal.classList.add("open");
+      songYtInput.focus();
+    });
+
+    cancelSongBtn.addEventListener("click", () => {
+      songModal.classList.remove("open");
+    });
+
+    publishSongBtn.addEventListener("click", async () => {
+      const ytId = getYouTubeId(songYtInput.value.trim());
+      if (!ytId) {
+        alert("Please enter a valid YouTube song, watch, Shorts, or youtu.be link.");
+        return;
+      }
+      const title = songTitleInput.value.trim().replace(/[|⟦⟧\n\r]/g, " ") || "YouTube Song";
+      const sender = userInput.value.trim() || "Anonymous";
+      const payload = `⟦song:${ytId}|${title}⟧`;
+
+      publishSongBtn.disabled = true;
       try {
         await postToForm(sender, payload);
-        statusModal.classList.remove("open");
+        songModal.classList.remove("open");
       } finally {
-        publishStatusBtn.disabled = false;
+        publishSongBtn.disabled = false;
       }
     });
 
@@ -1472,7 +1593,7 @@
         if (rows.length <= renderedCount) return;
 
         const currentUser = userInput.value.trim().toLowerCase();
-        let statusUpdated = false;
+        let songsUpdated = false;
 
         for (let i = renderedCount; i < rows.length; i++) {
           const cells = rows[i].c;
@@ -1483,15 +1604,15 @@
           const message = String(cells[2]?.v || "");
           const timeShort = timestamp.includes(" ") ? timestamp.split(" ")[1] : timestamp;
 
-          const parsedStatus = parseStatusPayload(message);
-          if (parsedStatus) {
-            statuses.push({
+          const parsedSong = parseSongPayload(message);
+          if (parsedSong) {
+            favoriteSongs.push({
               author: sender,
-              ytId: parsedStatus.ytId,
-              caption: parsedStatus.caption,
+              ytId: parsedSong.ytId,
+              title: parsedSong.title,
               timestamp: timeShort
             });
-            statusUpdated = true;
+            songsUpdated = true;
             continue;
           }
 
@@ -1499,8 +1620,8 @@
         }
 
         renderedCount = rows.length;
-        if (statusUpdated) {
-          renderStatusList();
+        if (songsUpdated) {
+          renderSongsList();
         }
         chatEl.scrollTop = chatEl.scrollHeight;
       } catch (err) {
@@ -1619,15 +1740,15 @@
     userInput.addEventListener("change", () => {
       if (!isUnlocked) return;
       chatEl.innerHTML = "";
-      statuses = [];
+      favoriteSongs = [];
       renderedCount = 0;
-      renderStatusList();
+      renderSongsList();
       fetchMessages();
     });
 
-    // Initialize lock screen and empty status list on load
+    // Initialize lock screen and songs list on load
     renderPinDots();
-    renderStatusList();
+    renderSongsList();
   </script>
 </body>
 </html>
