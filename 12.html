@@ -411,58 +411,6 @@
     }
     .msg-text a:hover { text-decoration: underline; }
 
-    /* Voice message bubble UI */
-    .voice-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 210px;
-      padding: 4px 2px;
-    }
-
-    .voice-play-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: #00a884;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .voice-track-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .voice-progress-bg {
-      width: 100%;
-      height: 4px;
-      background: rgba(0, 0, 0, 0.16);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .voice-progress-fill {
-      width: 0%;
-      height: 100%;
-      background: #008069;
-      transition: width 0.1s linear;
-    }
-
-    .voice-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.7rem;
-      color: #54656f;
-    }
-
     .yt-box {
       margin-top: 6px;
       width: 100%;
@@ -592,7 +540,7 @@
       overflow-y: auto;
     }
 
-    .action-circle-btn {
+    .send-btn {
       width: 46px;
       height: 46px;
       border-radius: 50%;
@@ -606,17 +554,8 @@
       flex-shrink: 0;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
     }
-    .action-circle-btn:active { transform: scale(0.95); }
-    .action-circle-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .action-circle-btn.recording {
-      background: #ea4335;
-      animation: pulse 1.1s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 67, 53, 0.5); }
-      50% { box-shadow: 0 0 0 8px rgba(234, 67, 53, 0); }
-    }
+    .send-btn:active { transform: scale(0.95); }
+    .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     /* === STATUS TAB === */
     .status-list-wrap {
@@ -827,11 +766,29 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
+      gap: 8px;
     }
 
     .viewer-author {
       font-weight: 600;
       font-size: 1rem;
+    }
+
+    .viewer-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .viewer-mute-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .viewer-close {
@@ -963,15 +920,12 @@
                 <line x1="15" y1="9" x2="15.01" y2="9" />
               </svg>
             </span>
-            <textarea id="msgInput" rows="1" placeholder="Message" autocomplete="off"></textarea>
+            <textarea id="msgInput" rows="1" placeholder="Message" autocomplete="off" required></textarea>
           </div>
         </div>
 
-        <button id="actionBtn" class="action-circle-btn" type="button" aria-label="Record voice message">
-          <svg id="micIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" />
-          </svg>
-          <svg id="sendIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+        <button id="sendBtn" class="send-btn" type="submit" aria-label="Send">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
           </svg>
         </button>
@@ -1011,7 +965,10 @@
         <div id="viewerAuthor" class="viewer-author"></div>
         <div id="viewerTime" class="time" style="color:#8696a0;"></div>
       </div>
-      <button id="closeViewerBtn" class="viewer-close" type="button" aria-label="Close status">&times;</button>
+      <div class="viewer-controls">
+        <button id="toggleMuteBtn" class="viewer-mute-btn" type="button">Muted (Tap for Sound)</button>
+        <button id="closeViewerBtn" class="viewer-close" type="button" aria-label="Close status">&times;</button>
+      </div>
     </div>
     <div id="viewerPlayerWrap" class="viewer-player-wrap"></div>
     <div id="viewerCaption" class="viewer-caption"></div>
@@ -1025,8 +982,7 @@
       ENTRY_USER: "entry.2105138594",
       ENTRY_MSG: "entry.1510662603",
       SHEET_ID: "1FITRE7qnsBb84siW25_RjfqdWd32G66r6Xjpl8OwMYY",
-      POLL_MS: 3000,
-      MAX_VOICE_SEC: 15
+      POLL_MS: 3000
     };
 
     const lockScreen = document.getElementById("lockScreen");
@@ -1040,15 +996,12 @@
     const chatsView = document.getElementById("chatsView");
     const statusView = document.getElementById("statusView");
     const statusCountBadge = document.getElementById("statusCountBadge");
-    const statusLineEl = document.getElementById("statusLine");
 
     const chatEl = document.getElementById("chat");
     const formEl = document.getElementById("chatForm");
     const msgInput = document.getElementById("msgInput");
     const userInput = document.getElementById("username");
-    const actionBtn = document.getElementById("actionBtn");
-    const micIcon = document.getElementById("micIcon");
-    const sendIcon = document.getElementById("sendIcon");
+    const sendBtn = document.getElementById("sendBtn");
 
     const replyBanner = document.getElementById("replyBanner");
     const replyBannerSender = document.getElementById("replyBannerSender");
@@ -1069,6 +1022,7 @@
     const viewerPlayerWrap = document.getElementById("viewerPlayerWrap");
     const viewerCaption = document.getElementById("viewerCaption");
     const viewerProgressFill = document.getElementById("viewerProgressFill");
+    const toggleMuteBtn = document.getElementById("toggleMuteBtn");
     const closeViewerBtn = document.getElementById("closeViewerBtn");
 
     let enteredPin = "";
@@ -1078,15 +1032,9 @@
     let activeReply = null;
     let statuses = [];
 
-    // Voice recording state
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let isRecording = false;
-    let recordTimer = null;
-    let recordSeconds = 0;
-
-    // Status viewer timer
     let viewerTimer = null;
+    let activeViewerIndex = -1;
+    let viewerMuted = true;
 
     // === LOCK SCREEN ===
     function renderPinDots(isError = false) {
@@ -1183,17 +1131,9 @@
     tabStatusBtn.addEventListener("click", () => switchTab("status"));
 
     // === AUTO-RESIZE TEXTAREA (ENTER = NEW LINE) ===
-    function updateActionIcon() {
-      const hasText = msgInput.value.trim().length > 0;
-      micIcon.style.display = hasText ? "none" : "block";
-      sendIcon.style.display = hasText ? "block" : "none";
-      actionBtn.setAttribute("aria-label", hasText ? "Send message" : "Record voice message");
-    }
-
     function autoResizeInput() {
       msgInput.style.height = "auto";
       msgInput.style.height = Math.min(msgInput.scrollHeight, 120) + "px";
-      updateActionIcon();
     }
 
     msgInput.addEventListener("input", autoResizeInput);
@@ -1207,7 +1147,7 @@
     function setReply(sender, text) {
       activeReply = {
         sender,
-        text: text.replace(/\s+/g, " ").trim() || "Voice message"
+        text: text.replace(/\s+/g, " ").trim()
       };
       replyBannerSender.textContent = sender;
       replyBannerText.textContent = activeReply.text;
@@ -1231,35 +1171,19 @@
       return `⟦reply:${safeSender}|${safeSnippet}⟧\n${message}`;
     }
 
-    function parseMessagePayload(rawText) {
-      let remaining = rawText;
-      let replySender = null;
-      let replyText = null;
-
-      const replyMatch = remaining.match(/^⟦reply:([^|]+)\|([^\n⟧]*)⟧\n?([\s\S]*)$/);
-      if (replyMatch) {
-        replySender = replyMatch[1];
-        replyText = replyMatch[2];
-        remaining = replyMatch[3];
-      }
-
-      const voiceMatch = remaining.match(/^⟦voice:(\d+)\|(data:audio\/[^;]+;base64,[A-Za-z0-9+/=]+)⟧$/);
-      if (voiceMatch) {
+    function parseReplyFromMessage(rawText) {
+      const match = rawText.match(/^⟦reply:([^|]+)\|([^\n⟧]*)⟧\n?([\s\S]*)$/);
+      if (match) {
         return {
-          kind: "voice",
-          replySender,
-          replyText,
-          durationSec: Number(voiceMatch[1]) || 0,
-          audioSrc: voiceMatch[2],
-          bodyText: ""
+          replySender: match[1],
+          replyText: match[2],
+          bodyText: match[3]
         };
       }
-
       return {
-        kind: "text",
-        replySender,
-        replyText,
-        bodyText: remaining
+        replySender: null,
+        replyText: null,
+        bodyText: rawText
       };
     }
 
@@ -1270,16 +1194,6 @@
         ytId: match[1],
         caption: match[2] || ""
       };
-    }
-
-    // === VOICE MESSAGE RECORDING & SENDING ===
-    function blobToDataUrl(blob) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
-      });
     }
 
     async function postToForm(sender, payloadText) {
@@ -1297,130 +1211,8 @@
       setTimeout(fetchMessages, 1000);
     }
 
-    async function startVoiceRecording() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        alert("Microphone recording is not supported in this browser.");
-        return;
-      }
-
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        recordSeconds = 0;
-
-        const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
-          ? "audio/webm;codecs=opus"
-          : "";
-        mediaRecorder = mimeType
-          ? new MediaRecorder(stream, { mimeType })
-          : new MediaRecorder(stream);
-
-        mediaRecorder.ondataavailable = (ev) => {
-          if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
-        };
-
-        mediaRecorder.onstop = async () => {
-          stream.getTracks().forEach((t) => t.stop());
-          clearInterval(recordTimer);
-          isRecording = false;
-          actionBtn.classList.remove("recording");
-          statusLineEl.textContent = "Swipe right on a message to reply";
-
-          if (!audioChunks.length || recordSeconds < 1) return;
-
-          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
-          const dataUrl = await blobToDataUrl(blob);
-
-          // Guard against oversized payloads that could exceed form/cell limits
-          if (dataUrl.length > 48000) {
-            alert("Voice clip was a bit long for sheet storage. Try a shorter clip (under ~5s).");
-            return;
-          }
-
-          const sender = userInput.value.trim() || "Anonymous";
-          const voicePayload = encodeMessageWithReply(
-            `⟦voice:${recordSeconds}|${dataUrl}⟧`,
-            activeReply
-          );
-
-          actionBtn.disabled = true;
-          clearReply();
-          try {
-            await postToForm(sender, voicePayload);
-          } finally {
-            actionBtn.disabled = false;
-          }
-        };
-
-        mediaRecorder.start();
-        isRecording = true;
-        actionBtn.classList.add("recording");
-        statusLineEl.textContent = `Recording... 0s (tap mic to send, max ${CONFIG.MAX_VOICE_SEC}s)`;
-
-        recordTimer = setInterval(() => {
-          recordSeconds += 1;
-          statusLineEl.textContent = `Recording... ${recordSeconds}s (tap mic to send)`;
-          if (recordSeconds >= CONFIG.MAX_VOICE_SEC) {
-            stopVoiceRecording();
-          }
-        }, 1000);
-      } catch (err) {
-        console.error("Mic error:", err);
-        alert("Could not access microphone. Please allow microphone permission.");
-      }
-    }
-
-    function stopVoiceRecording() {
-      if (mediaRecorder && isRecording && mediaRecorder.state !== "inactive") {
-        mediaRecorder.stop();
-      }
-    }
-
-    async function sendTextMessage() {
-      if (!isUnlocked) return;
-      const sender = userInput.value.trim() || "Anonymous";
-      const rawMessage = msgInput.value.trim();
-      if (!rawMessage) return;
-
-      const finalPayload = encodeMessageWithReply(rawMessage, activeReply);
-
-      actionBtn.disabled = true;
-      msgInput.value = "";
-      autoResizeInput();
-      clearReply();
-
-      try {
-        await postToForm(sender, finalPayload);
-      } catch (err) {
-        console.error("Failed to send message:", err);
-      } finally {
-        actionBtn.disabled = false;
-        msgInput.focus();
-      }
-    }
-
-    actionBtn.addEventListener("click", () => {
-      if (!isUnlocked) return;
-      if (isRecording) {
-        stopVoiceRecording();
-        return;
-      }
-      if (msgInput.value.trim().length > 0) {
-        sendTextMessage();
-      } else {
-        startVoiceRecording();
-      }
-    });
-
-    formEl.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (msgInput.value.trim().length > 0) {
-        sendTextMessage();
-      }
-    });
-
     // === SWIPE RIGHT TO REPLY ===
-    function attachSwipeToReply(rowEl, bubbleEl, iconEl, sender, previewText) {
+    function attachSwipeToReply(rowEl, bubbleEl, iconEl, sender, cleanBodyText) {
       let startX = 0;
       let startY = 0;
       let currentX = 0;
@@ -1480,7 +1272,7 @@
 
         if (currentX >= TRIGGER_THRESHOLD) {
           if (navigator.vibrate) navigator.vibrate(15);
-          setReply(sender, previewText);
+          setReply(sender, cleanBodyText);
         }
 
         isSwiping = false;
@@ -1491,7 +1283,7 @@
       rowEl.addEventListener("touchcancel", finishSwipe);
 
       bubbleEl.addEventListener("dblclick", () => {
-        setReply(sender, previewText);
+        setReply(sender, cleanBodyText);
       });
     }
 
@@ -1522,67 +1314,6 @@
       });
 
       return container;
-    }
-
-    function buildVoiceBubble(audioSrc, durationSec) {
-      const box = document.createElement("div");
-      box.className = "voice-box";
-
-      const playBtn = document.createElement("button");
-      playBtn.type = "button";
-      playBtn.className = "voice-play-btn";
-      playBtn.setAttribute("aria-label", "Play voice message");
-      playBtn.textContent = "▶";
-
-      const trackWrap = document.createElement("div");
-      trackWrap.className = "voice-track-wrap";
-
-      const barBg = document.createElement("div");
-      barBg.className = "voice-progress-bg";
-
-      const barFill = document.createElement("div");
-      barFill.className = "voice-progress-fill";
-      barBg.appendChild(barFill);
-
-      const meta = document.createElement("div");
-      meta.className = "voice-meta";
-      const labelEl = document.createElement("span");
-      labelEl.textContent = "Voice note";
-      const durEl = document.createElement("span");
-      durEl.textContent = `0:${String(durationSec).padStart(2, "0")}`;
-      meta.appendChild(labelEl);
-      meta.appendChild(durEl);
-
-      trackWrap.appendChild(barBg);
-      trackWrap.appendChild(meta);
-
-      const audio = new Audio(audioSrc);
-      audio.addEventListener("timeupdate", () => {
-        if (audio.duration && isFinite(audio.duration)) {
-          barFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
-          const sec = Math.ceil(audio.duration - audio.currentTime);
-          durEl.textContent = `0:${String(Math.max(0, sec)).padStart(2, "0")}`;
-        }
-      });
-      audio.addEventListener("ended", () => {
-        playBtn.textContent = "▶";
-        barFill.style.width = "0%";
-        durEl.textContent = `0:${String(durationSec).padStart(2, "0")}`;
-      });
-
-      playBtn.addEventListener("click", () => {
-        if (audio.paused) {
-          audio.play();
-          playBtn.textContent = "❚❚";
-        } else {
-          audio.pause();
-          playBtn.textContent = "▶";
-        }
-      });
-
-      box.appendChild(playBtn);
-      box.appendChild(trackWrap);
-      return box;
     }
 
     function renderStatusList() {
@@ -1630,31 +1361,40 @@
 
         card.appendChild(thumbWrap);
         card.appendChild(info);
-        card.addEventListener("click", () => openStatusViewer(idx));
+        card.addEventListener("click", () => openStatusViewer(idx, true));
         statusCardsContainer.appendChild(card);
       });
     }
 
-    function openStatusViewer(index) {
+    function loadStatusPlayer(ytId, muted) {
+      viewerPlayerWrap.innerHTML = "";
+      const muteParam = muted ? "&mute=1" : "&mute=0";
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1${muteParam}&playsinline=1&rel=0`;
+      iframe.title = "Status YouTube Player";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      viewerPlayerWrap.appendChild(iframe);
+      toggleMuteBtn.textContent = muted ? "Muted (Tap for Sound)" : "Sound On";
+    }
+
+    function openStatusViewer(index, resetMuteToAutoplaySafe = true) {
       const item = statuses[index];
       if (!item) return;
+
+      activeViewerIndex = index;
+      if (resetMuteToAutoplaySafe) {
+        viewerMuted = true;
+      }
 
       clearInterval(viewerTimer);
       viewerAuthor.textContent = item.author;
       viewerTime.textContent = item.timestamp;
       viewerCaption.textContent = item.caption;
-      viewerPlayerWrap.innerHTML = "";
-
-      const iframe = document.createElement("iframe");
-      iframe.src = `https://www.youtube.com/embed/${item.ytId}?autoplay=1&rel=0`;
-      iframe.title = "Status YouTube Player";
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      iframe.allowFullscreen = true;
-      viewerPlayerWrap.appendChild(iframe);
+      loadStatusPlayer(item.ytId, viewerMuted);
 
       statusViewer.classList.add("open");
 
-      // 30-second viewer progress bar with auto-advance to next status
       const durationMs = 30000;
       const start = Date.now();
       viewerProgressFill.style.width = "0%";
@@ -1666,7 +1406,7 @@
         if (elapsed >= durationMs) {
           clearInterval(viewerTimer);
           if (index + 1 < statuses.length) {
-            openStatusViewer(index + 1);
+            openStatusViewer(index + 1, false);
           } else {
             closeStatusViewer();
           }
@@ -1674,15 +1414,21 @@
       }, 200);
     }
 
+    toggleMuteBtn.addEventListener("click", () => {
+      if (activeViewerIndex < 0 || !statuses[activeViewerIndex]) return;
+      viewerMuted = !viewerMuted;
+      loadStatusPlayer(statuses[activeViewerIndex].ytId, viewerMuted);
+    });
+
     function closeStatusViewer() {
       clearInterval(viewerTimer);
+      activeViewerIndex = -1;
       viewerPlayerWrap.innerHTML = "";
       statusViewer.classList.remove("open");
     }
 
     closeViewerBtn.addEventListener("click", closeStatusViewer);
 
-    // Status modal handlers
     addStatusFab.addEventListener("click", () => {
       statusYtInput.value = "";
       statusCaptionInput.value = "";
@@ -1762,9 +1508,9 @@
       }
     }
 
-    function appendMessage(sender, rawText, timeShort, isMine) {
-      const payload = parseMessagePayload(rawText);
-      const ytId = payload.kind === "text" ? getYouTubeId(payload.bodyText) : null;
+    function appendMessage(sender, text, timeShort, isMine) {
+      const { replySender, replyText, bodyText } = parseReplyFromMessage(text);
+      const ytId = getYouTubeId(bodyText);
 
       const row = document.createElement("div");
       row.className = `msg-row ${isMine ? "sent" : "received"}`;
@@ -1789,28 +1535,24 @@
         bubble.appendChild(senderEl);
       }
 
-      if (payload.replySender !== null) {
+      if (replySender !== null) {
         const quotedBox = document.createElement("div");
         quotedBox.className = "quoted-msg";
 
         const qSender = document.createElement("div");
         qSender.className = "quoted-sender";
-        qSender.textContent = payload.replySender;
+        qSender.textContent = replySender;
 
         const qText = document.createElement("div");
         qText.className = "quoted-text";
-        qText.textContent = payload.replyText;
+        qText.textContent = replyText;
 
         quotedBox.appendChild(qSender);
         quotedBox.appendChild(qText);
         bubble.appendChild(quotedBox);
       }
 
-      if (payload.kind === "voice") {
-        bubble.appendChild(buildVoiceBubble(payload.audioSrc, payload.durationSec));
-      } else {
-        bubble.appendChild(buildMessageText(payload.bodyText));
-      }
+      bubble.appendChild(buildMessageText(bodyText));
 
       if (ytId) {
         const ytBox = document.createElement("div");
@@ -1846,11 +1588,33 @@
       row.appendChild(bubble);
       chatEl.appendChild(row);
 
-      const previewForReply = payload.kind === "voice"
-        ? `Voice note (0:${String(payload.durationSec).padStart(2, "0")})`
-        : payload.bodyText;
-      attachSwipeToReply(row, bubble, swipeIcon, sender, previewForReply);
+      attachSwipeToReply(row, bubble, swipeIcon, sender, bodyText);
     }
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isUnlocked) return;
+
+      const sender = userInput.value.trim() || "Anonymous";
+      const rawMessage = msgInput.value.trim();
+      if (!rawMessage) return;
+
+      const finalPayload = encodeMessageWithReply(rawMessage, activeReply);
+
+      sendBtn.disabled = true;
+      msgInput.value = "";
+      autoResizeInput();
+      clearReply();
+
+      try {
+        await postToForm(sender, finalPayload);
+      } catch (err) {
+        console.error("Failed to send message:", err);
+      } finally {
+        sendBtn.disabled = false;
+        msgInput.focus();
+      }
+    });
 
     userInput.addEventListener("change", () => {
       if (!isUnlocked) return;
