@@ -10,6 +10,7 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 2rem;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -99,8 +100,8 @@
     }
 
     .lock-error {
-      height: 20px;
-      font-size: 0.84rem;
+      min-height: 24px;
+      font-size: 2rem;
       color: #f15c6d;
     }
 
@@ -164,8 +165,8 @@
     .header {
       background: #008069;
       color: #ffffff;
-      height: 58px;
-      padding: 0 10px;
+      min-height: 58px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -186,6 +187,7 @@
       background: none;
       border: none;
       color: #ffffff;
+      font-size: 2rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -242,7 +244,7 @@
       color: #ffffff;
       padding: 5px 10px;
       border-radius: 14px;
-      width: 92px;
+      width: 110px;
       font-size: 2rem;
       outline: none;
     }
@@ -281,8 +283,8 @@
     .tab-badge {
       background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      font-size: 0.72rem;
-      padding: 1px 6px;
+      font-size: 2rem;
+      padding: 1px 8px;
       border-radius: 10px;
     }
 
@@ -354,6 +356,7 @@
       border-radius: 50%;
       background: rgba(0, 0, 0, 0.28);
       color: #ffffff;
+      font-size: 2rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -407,6 +410,7 @@
 
     .quoted-text {
       color: #54656f;
+      font-size: 2rem;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -422,12 +426,14 @@
     }
 
     .msg-text {
+      font-size: 2rem;
       white-space: pre-wrap;
       user-select: text;
     }
 
     .msg-text a {
       color: #027eb5;
+      font-size: 2rem;
       text-decoration: none;
       word-break: break-all;
     }
@@ -457,12 +463,12 @@
     }
 
     .time {
-      font-size: 0.68rem;
+      font-size: 2rem;
       color: #667781;
     }
 
     .ticks {
-      font-size: 0.75rem;
+      font-size: 2rem;
       color: #53bdeb;
       line-height: 1;
     }
@@ -542,6 +548,7 @@
 
     .pill-icon {
       color: #54656f;
+      font-size: 2rem;
       display: flex;
       align-items: center;
       flex-shrink: 0;
@@ -569,6 +576,7 @@
       border: none;
       background: #00a884;
       color: #ffffff;
+      font-size: 2rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -651,14 +659,14 @@
     .song-title {
       font-weight: 700;
       color: #111b21;
-      font-size: 0.98rem;
+      font-size: 2rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .song-sub {
-      font-size: 0.8rem;
+      font-size: 2rem;
       color: #54656f;
       margin-top: 2px;
     }
@@ -669,7 +677,7 @@
       padding: 20px;
       text-align: center;
       color: #54656f;
-      font-size: 0.92rem;
+      font-size: 2rem;
     }
 
     .songs-fab {
@@ -799,13 +807,13 @@
     }
 
     .popup-song-title {
-      font-size: 1.05rem;
+      font-size: 2rem;
       font-weight: 700;
       line-height: 1.3;
     }
 
     .popup-song-meta {
-      font-size: 0.78rem;
+      font-size: 2rem;
       color: #8696a0;
       margin-top: 2px;
     }
@@ -823,7 +831,7 @@
       border: none;
       border-radius: 16px;
       padding: 5px 10px;
-      font-size: 0.76rem;
+      font-size: 2rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -832,7 +840,7 @@
       background: none;
       border: none;
       color: #e9edef;
-      font-size: 1.55rem;
+      font-size: 2rem;
       line-height: 1;
       cursor: pointer;
       padding: 0 4px;
@@ -878,7 +886,7 @@
     .popup-time-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 2rem;
       color: #8696a0;
     }
   </style>
@@ -895,7 +903,7 @@
         </svg>
       </div>
       <div class="lock-title">Chat Locked</div>
-      <div class="lock-subtitle"></div>
+      <div class="lock-subtitle">Enter passcode to open messages</div>
       <div id="pinDots" class="pin-dots"></div>
       <div id="lockError" class="lock-error"></div>
     </div>
@@ -934,7 +942,7 @@
         <div class="avatar">G</div>
         <div class="chat-meta">
           <div class="chat-title">A & A</div>
-          <div id="headerSubtext" class="chat-status">A soul</div>
+          <div id="headerSubtext" class="chat-status">Swipe right on a message to reply</div>
         </div>
       </div>
 
@@ -1058,12 +1066,6 @@
       POLL_MS: 3000
     };
 
-    const STORAGE_KEYS = {
-      CACHE_ROWS: `wa_clone_cache_${CONFIG.SHEET_ID}`,
-      LAST_READ_ROW: `wa_clone_last_read_row_${CONFIG.SHEET_ID}`,
-      USERNAME: "wa_clone_username"
-    };
-
     const lockScreen = document.getElementById("lockScreen");
     const pinDotsEl = document.getElementById("pinDots");
     const lockErrorEl = document.getElementById("lockError");
@@ -1137,58 +1139,7 @@
       document.head.appendChild(tag);
     })();
 
-    // Restore saved username
-    (function restoreSavedUser() {
-      try {
-        const savedName = localStorage.getItem(STORAGE_KEYS.USERNAME);
-        if (savedName && savedName.trim()) {
-          userInput.value = savedName.trim();
-        }
-        const savedRead = Number(localStorage.getItem(STORAGE_KEYS.LAST_READ_ROW) || "0");
-        if (Number.isFinite(savedRead) && savedRead >= 0) {
-          lastReadRowIndex = savedRead;
-        }
-      } catch (err) {
-        console.warn("Storage read error:", err);
-      }
-    })();
-
-    // === LOCAL CACHE & UNREAD TRACKING ===
-    function saveRowsToCache(rows) {
-      try {
-        localStorage.setItem(
-          STORAGE_KEYS.CACHE_ROWS,
-          JSON.stringify({
-            updatedAt: Date.now(),
-            rows
-          })
-        );
-      } catch (err) {
-        console.warn("Cache write skipped (storage full or restricted):", err);
-      }
-    }
-
-    function readRowsFromCache() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.CACHE_ROWS);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed?.rows) ? parsed.rows : null;
-      } catch (err) {
-        console.warn("Cache read error:", err);
-        return null;
-      }
-    }
-
-    function persistLastReadRow(index) {
-      lastReadRowIndex = Math.max(lastReadRowIndex, index);
-      try {
-        localStorage.setItem(STORAGE_KEYS.LAST_READ_ROW, String(lastReadRowIndex));
-      } catch (err) {
-        console.warn("Failed saving lastReadRowIndex:", err);
-      }
-    }
-
+    // === UNREAD BADGE TRACKING (IN-MEMORY SESSION ONLY, NO LOCAL CACHE) ===
     function updateUnreadBadgeUI() {
       if (unreadChatCount > 0 && currentTab !== "chats") {
         unreadChatsBadge.textContent = String(unreadChatCount);
@@ -1201,7 +1152,7 @@
     function markChatsAsRead() {
       unreadChatCount = 0;
       unreadDividerInserted = false;
-      persistLastReadRow(renderedCount);
+      lastReadRowIndex = Math.max(lastReadRowIndex, renderedCount);
       updateUnreadBadgeUI();
     }
 
@@ -1221,13 +1172,6 @@
       enteredPin = "";
       lockErrorEl.textContent = "";
       lockScreen.classList.add("hidden");
-
-      const cachedRows = readRowsFromCache();
-      if (cachedRows && cachedRows.length > renderedCount) {
-        headerSubtext.textContent = "Loaded from local cache · syncing...";
-        processRows(cachedRows, true);
-      }
-
       fetchMessages();
       if (!pollTimer) {
         pollTimer = setInterval(fetchMessages, CONFIG.POLL_MS);
@@ -1707,77 +1651,6 @@
       unreadDividerInserted = true;
     }
 
-    function processRows(rows, fromCache = false) {
-      if (!Array.isArray(rows) || rows.length <= renderedCount) return;
-
-      const currentUser = userInput.value.trim().toLowerCase();
-      let songsUpdated = false;
-      let newChatMessagesInBatch = 0;
-
-      // Count unread incoming chat messages beyond lastReadRowIndex when not viewing Chats
-      if (!fromCache && currentTab !== "chats") {
-        let totalUnread = 0;
-        for (let i = lastReadRowIndex; i < rows.length; i++) {
-          const cells = rows[i]?.c;
-          if (!cells) continue;
-          const sender = String(cells[1]?.v || "Anonymous");
-          const message = String(cells[2]?.v || "");
-          if (!parseSongPayload(message) && sender.trim().toLowerCase() !== currentUser) {
-            totalUnread += 1;
-          }
-        }
-        unreadChatCount = totalUnread;
-        if (unreadChatCount > 0 && !unreadDividerInserted) {
-          insertUnreadDivider(unreadChatCount);
-        }
-      }
-
-      for (let i = renderedCount; i < rows.length; i++) {
-        const cells = rows[i].c;
-        if (!cells) continue;
-
-        const timestamp = cells[0]?.f || "";
-        const sender = cells[1]?.v || "Anonymous";
-        const message = String(cells[2]?.v || "");
-        const timeShort = timestamp.includes(" ") ? timestamp.split(" ")[1] : timestamp;
-
-        const parsedSong = parseSongPayload(message);
-        if (parsedSong) {
-          favoriteSongs.push({
-            author: sender,
-            ytId: parsedSong.ytId,
-            title: parsedSong.title,
-            timestamp: timeShort
-          });
-          songsUpdated = true;
-          continue;
-        }
-
-        const isMine = sender.trim().toLowerCase() === currentUser;
-        appendMessage(sender, message, timeShort, isMine);
-        if (!isMine) {
-          newChatMessagesInBatch += 1;
-        }
-      }
-
-      renderedCount = rows.length;
-
-      if (currentTab === "chats" && !fromCache) {
-        persistLastReadRow(renderedCount);
-        unreadChatCount = 0;
-      } else if (!fromCache && newChatMessagesInBatch > 0) {
-        updateUnreadBadgeUI();
-      }
-
-      if (songsUpdated) {
-        renderSongsList();
-      }
-
-      if (currentTab === "chats") {
-        chatEl.scrollTop = chatEl.scrollHeight;
-      }
-    }
-
     async function fetchMessages() {
       if (!isUnlocked) return;
       const url = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:json&t=${Date.now()}`;
@@ -1789,11 +1662,74 @@
         const rows = json.table?.rows || [];
 
         headerSubtext.textContent = "Swipe right on a message to reply";
-        saveRowsToCache(rows);
-        processRows(rows, false);
+
+        if (rows.length <= renderedCount) return;
+
+        const currentUser = userInput.value.trim().toLowerCase();
+        let songsUpdated = false;
+        let newIncomingCount = 0;
+
+        if (currentTab !== "chats") {
+          let totalUnread = 0;
+          for (let i = lastReadRowIndex; i < rows.length; i++) {
+            const cells = rows[i]?.c;
+            if (!cells) continue;
+            const sender = String(cells[1]?.v || "Anonymous");
+            const message = String(cells[2]?.v || "");
+            if (!parseSongPayload(message) && sender.trim().toLowerCase() !== currentUser) {
+              totalUnread += 1;
+            }
+          }
+          unreadChatCount = totalUnread;
+          if (unreadChatCount > 0 && !unreadDividerInserted) {
+            insertUnreadDivider(unreadChatCount);
+          }
+        }
+
+        for (let i = renderedCount; i < rows.length; i++) {
+          const cells = rows[i].c;
+          if (!cells) continue;
+
+          const timestamp = cells[0]?.f || "";
+          const sender = cells[1]?.v || "Anonymous";
+          const message = String(cells[2]?.v || "");
+          const timeShort = timestamp.includes(" ") ? timestamp.split(" ")[1] : timestamp;
+
+          const parsedSong = parseSongPayload(message);
+          if (parsedSong) {
+            favoriteSongs.push({
+              author: sender,
+              ytId: parsedSong.ytId,
+              title: parsedSong.title,
+              timestamp: timeShort
+            });
+            songsUpdated = true;
+            continue;
+          }
+
+          const isMine = sender.trim().toLowerCase() === currentUser;
+          appendMessage(sender, message, timeShort, isMine);
+          if (!isMine) {
+            newIncomingCount += 1;
+          }
+        }
+
+        renderedCount = rows.length;
+
+        if (currentTab === "chats") {
+          lastReadRowIndex = renderedCount;
+          unreadChatCount = 0;
+          chatEl.scrollTop = chatEl.scrollHeight;
+        } else if (newIncomingCount > 0) {
+          updateUnreadBadgeUI();
+        }
+
+        if (songsUpdated) {
+          renderSongsList();
+        }
       } catch (err) {
         console.error("Failed to fetch sheet:", err);
-        headerSubtext.textContent = "Offline / cached view";
+        headerSubtext.textContent = "Sync error";
       }
     }
 
@@ -1906,18 +1842,14 @@
     });
 
     userInput.addEventListener("change", () => {
-      const trimmed = userInput.value.trim() || "Anonymous";
-      userInput.value = trimmed;
-      try {
-        localStorage.setItem(STORAGE_KEYS.USERNAME, trimmed);
-      } catch (err) {
-        console.warn("Failed saving username:", err);
-      }
       if (!isUnlocked) return;
       chatEl.innerHTML = "";
       favoriteSongs = [];
       renderedCount = 0;
+      lastReadRowIndex = 0;
+      unreadChatCount = 0;
       unreadDividerInserted = false;
+      updateUnreadBadgeUI();
       renderSongsList();
       fetchMessages();
     });
