@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>WhatsApp Mobile</title>
+  <title>WhatsApp Mobile Clone</title>
   <style>
     * {
       box-sizing: border-box;
@@ -68,7 +68,7 @@
     }
 
     .lock-subtitle {
-      font-size: 0.88rem;
+      font-size: 2rem;
       color: #8696a0;
       margin-bottom: 26px;
     }
@@ -128,7 +128,7 @@
       border: none;
       background: #202c33;
       color: #e9edef;
-      font-size: 1.55rem;
+      font-size: 2rem;
       font-weight: 500;
       display: flex;
       align-items: center;
@@ -145,7 +145,7 @@
 
     .key-btn.action {
       background: transparent;
-      font-size: 2.5rem;
+      font-size: 2rem;
       color: #8696a0;
     }
 
@@ -203,7 +203,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 2rem;
+      font-size: 1.5rem;
       flex-shrink: 0;
     }
 
@@ -224,9 +224,6 @@
     .chat-status {
       font-size: 2rem;
       color: #d9f3ee;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .header-right {
@@ -242,72 +239,12 @@
       color: #ffffff;
       padding: 5px 10px;
       border-radius: 14px;
-      width: 92px;
+      width: 96px;
       font-size: 2rem;
       outline: none;
     }
     .name-input::placeholder { color: #d9f3ee; }
 
-    /* === TOP TAB BAR === */
-    .tab-bar {
-      display: flex;
-      background: #008069;
-      color: rgba(255, 255, 255, 0.72);
-      flex-shrink: 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 10px 8px;
-      background: none;
-      border: none;
-      border-bottom: 3px solid transparent;
-      color: inherit;
-      font-size: 2rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .tab-btn.active {
-      color: #ffffff;
-      border-bottom-color: #ffffff;
-    }
-
-    .tab-badge {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      font-size: 2rem;
-      padding: 1px 6px;
-      border-radius: 10px;
-    }
-
-    .tab-badge.unread-alert {
-      background: #25d366;
-      color: #0b141a;
-      font-weight: 700;
-    }
-
-    .tab-badge.hidden {
-      display: none;
-    }
-
-    .tab-view {
-      display: none;
-      flex: 1;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .tab-view.active {
-      display: flex;
-    }
-
-    /* === CHAT AREA === */
     .chat {
       flex: 1;
       padding: 12px 10px 16px;
@@ -318,18 +255,7 @@
       gap: 6px;
     }
 
-    .unread-divider {
-      align-self: center;
-      margin: 6px 0;
-      padding: 4px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.92);
-      color: #008069;
-      font-size: 2rem;
-      font-weight: 700;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
+    /* === MESSAGE ROW & SWIPE TO REPLY === */
     .msg-row {
       position: relative;
       display: flex;
@@ -389,19 +315,20 @@
       width: min(82%, 420px);
     }
 
+    /* Quoted message inside bubble */
     .quoted-msg {
       background: rgba(0, 0, 0, 0.055);
       border-left: 4px solid #00a884;
       border-radius: 6px;
       padding: 5px 8px;
       margin-bottom: 5px;
-      font-size: 1.6rem;
+      font-size: 2rem;
     }
 
     .quoted-sender {
       font-weight: 700;
       color: #008069;
-      font-size: 0.78rem;
+      font-size: 2rem;
       margin-bottom: 1px;
     }
 
@@ -578,309 +505,6 @@
     }
     .send-btn:active { transform: scale(0.95); }
     .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    /* === FAVOURITE SONGS TAB === */
-    .songs-list-wrap {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px 12px 84px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .songs-section-label {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #54656f;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 4px 2px;
-    }
-
-    .song-card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-
-    .song-card:active {
-      transform: scale(0.99);
-    }
-
-    .song-thumb-wrap {
-      position: relative;
-      width: 72px;
-      height: 50px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 2px solid #00a884;
-      flex-shrink: 0;
-      background: #111b21;
-    }
-
-    .song-thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .song-play-badge {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.35);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-    }
-
-    .song-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .song-title {
-      font-weight: 700;
-      color: #111b21;
-      font-size: 1.5rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .song-sub {
-      font-size: 0.8rem;
-      color: #54656f;
-      margin-top: 2px;
-    }
-
-    .songs-empty {
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-      color: #54656f;
-      font-size: 0.92rem;
-    }
-
-    .songs-fab {
-      position: fixed;
-      right: 18px;
-      bottom: 22px;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      border: none;
-      background: #00a884;
-      color: #ffffff;
-      font-size: 1.6rem;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
-      cursor: pointer;
-      z-index: 20;
-    }
-
-    .songs-fab.visible {
-      display: flex;
-    }
-
-    /* === ADD SONG MODAL === */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .modal-card h3 {
-      font-size: 2rem;
-      color: #111b21;
-    }
-
-    .modal-card input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1d7db;
-      border-radius: 8px;
-      font-size: 2rem;
-      outline: none;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .btn-secondary, .btn-primary {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      background: #f0f2f5;
-      color: #111b21;
-    }
-
-    .btn-primary {
-      background: #00a884;
-      color: #ffffff;
-    }
-
-    /* === SONG POPUP PLAYER MODAL === */
-    .song-popup-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 80;
-    }
-
-    .song-popup-backdrop.open {
-      display: flex;
-    }
-
-    .song-popup-card {
-      width: 100%;
-      max-width: 460px;
-      background: #111b21;
-      color: #e9edef;
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .popup-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .popup-song-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .popup-song-meta {
-      font-size: 1.5rem;
-      color: #8696a0;
-      margin-top: 2px;
-    }
-
-    .popup-controls-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .popup-mute-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border: none;
-      border-radius: 16px;
-      padding: 5px 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .popup-close-btn {
-      background: none;
-      border: none;
-      color: #e9edef;
-      font-size: 1.55rem;
-      line-height: 1;
-      cursor: pointer;
-      padding: 0 4px;
-    }
-
-    .popup-player-box {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000000;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .popup-player-box iframe,
-    .popup-player-box > div {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-
-    .popup-progress-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .popup-progress-bg {
-      width: 100%;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .popup-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #00a884;
-      transition: width 0.25s linear;
-    }
-
-    .popup-time-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      color: #8696a0;
-    }
   </style>
 </head>
 <body>
@@ -934,7 +558,7 @@
         <div class="avatar"></div>
         <div class="chat-meta">
           <div class="chat-title">A & A</div>
-          <div id="headerSubtext" class="chat-status"></div>
+          <div class="chat-status"></div>
         </div>
       </div>
 
@@ -949,102 +573,37 @@
       </div>
     </header>
 
-    <!-- TABS -->
-    <nav class="tab-bar" role="tablist">
-      <button id="tabChatsBtn" class="tab-btn active" type="button" role="tab" aria-selected="true">
-        Chats <span id="unreadChatsBadge" class="tab-badge unread-alert hidden">0</span>
-      </button>
-      <button id="tabSongsBtn" class="tab-btn" type="button" role="tab" aria-selected="false">
-        Songs <span id="songsCountBadge" class="tab-badge">0</span>
-      </button>
-    </nav>
+    <main id="chat" class="chat"></main>
 
-    <!-- CHATS TAB VIEW -->
-    <div id="chatsView" class="tab-view active">
-      <main id="chat" class="chat"></main>
-
-      <form id="chatForm" class="input-bar">
-        <div class="input-container">
-          <div id="replyBanner" class="reply-banner">
-            <div class="reply-banner-content">
-              <div id="replyBannerSender" class="reply-banner-sender"></div>
-              <div id="replyBannerText" class="reply-banner-text"></div>
-            </div>
-            <button id="cancelReplyBtn" class="reply-close-btn" type="button" aria-label="Cancel reply">&times;</button>
+    <form id="chatForm" class="input-bar">
+      <div class="input-container">
+        <div id="replyBanner" class="reply-banner">
+          <div class="reply-banner-content">
+            <div id="replyBannerSender" class="reply-banner-sender"></div>
+            <div id="replyBannerText" class="reply-banner-text"></div>
           </div>
-
-          <div class="input-row">
-            <span class="pill-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-                <line x1="9" y1="9" x2="9.01" y2="9" />
-                <line x1="15" y1="9" x2="15.01" y2="9" />
-              </svg>
-            </span>
-            <textarea id="msgInput" rows="1" placeholder="Message" autocomplete="off" required></textarea>
-          </div>
+          <button id="cancelReplyBtn" class="reply-close-btn" type="button" aria-label="Cancel reply">×</button>
         </div>
 
-        <button id="sendBtn" class="send-btn" type="submit" aria-label="Send">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-          </svg>
-        </button>
-      </form>
-    </div>
-
-    <!-- FAVOURITE YOUTUBE SONGS TAB VIEW -->
-    <div id="songsView" class="tab-view">
-      <div id="songsList" class="songs-list-wrap">
-        <div class="songs-section-label">Songs</div>
-        <div id="songsCardsContainer"></div>
-      </div>
-      <button id="addSongFab" class="songs-fab" type="button" title="Add Favourite Song" aria-label="Add Favourite Song">+</button>
-    </div>
-  </div>
-
-  <!-- ADD FAVOURITE SONG MODAL -->
-  <div id="songModal" class="modal-backdrop">
-    <div class="modal-card">
-      <h3>Add Favourite YouTube Song</h3>
-      <input id="songYtInput" type="url" placeholder="Paste YouTube song or Shorts URL" />
-      <input id="songTitleInput" type="text" placeholder="Song title (optional)" />
-      <div class="modal-actions">
-        <button id="cancelSongBtn" class="btn-secondary" type="button">Cancel</button>
-        <button id="publishSongBtn" class="btn-primary" type="button">Add Song</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- FULL-SONG AUTOPLAY POPUP -->
-  <div id="songPopup" class="song-popup-backdrop">
-    <div class="song-popup-card">
-      <div class="popup-header">
-        <div>
-          <div id="popupSongTitle" class="popup-song-title"></div>
-          <div id="popupSongMeta" class="popup-song-meta"></div>
-        </div>
-        <div class="popup-controls-top">
-          <button id="popupMuteBtn" class="popup-mute-btn" type="button">Sound On</button>
-          <button id="closePopupBtn" class="popup-close-btn" type="button" aria-label="Close player">&times;</button>
+        <div class="input-row">
+          <span class="pill-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+              <line x1="9" y1="9" x2="9.01" y2="9" />
+              <line x1="15" y1="9" x2="15.01" y2="9" />
+            </svg>
+          </span>
+          <textarea id="msgInput" rows="1" placeholder="Message" autocomplete="off" required></textarea>
         </div>
       </div>
 
-      <div id="popupPlayerBox" class="popup-player-box">
-        <div id="ytPopupMount"></div>
-      </div>
-
-      <div class="popup-progress-wrap">
-        <div class="popup-progress-bg">
-          <div id="popupProgressFill" class="popup-progress-fill"></div>
-        </div>
-        <div class="popup-time-row">
-          <span id="popupElapsed">0:00</span>
-          <span id="popupDuration">Full Song</span>
-        </div>
-      </div>
-    </div>
+      <button id="sendBtn" class="send-btn" type="submit" aria-label="Send">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+        </svg>
+      </button>
+    </form>
   </div>
 
   <script>
@@ -1063,14 +622,6 @@
     const lockErrorEl = document.getElementById("lockError");
     const keypadEl = document.getElementById("keypad");
     const lockBtn = document.getElementById("lockBtn");
-    const headerSubtext = document.getElementById("headerSubtext");
-
-    const tabChatsBtn = document.getElementById("tabChatsBtn");
-    const tabSongsBtn = document.getElementById("tabSongsBtn");
-    const chatsView = document.getElementById("chatsView");
-    const songsView = document.getElementById("songsView");
-    const unreadChatsBadge = document.getElementById("unreadChatsBadge");
-    const songsCountBadge = document.getElementById("songsCountBadge");
 
     const chatEl = document.getElementById("chat");
     const formEl = document.getElementById("chatForm");
@@ -1083,72 +634,13 @@
     const replyBannerText = document.getElementById("replyBannerText");
     const cancelReplyBtn = document.getElementById("cancelReplyBtn");
 
-    const songsCardsContainer = document.getElementById("songsCardsContainer");
-    const addSongFab = document.getElementById("addSongFab");
-    const songModal = document.getElementById("songModal");
-    const songYtInput = document.getElementById("songYtInput");
-    const songTitleInput = document.getElementById("songTitleInput");
-    const cancelSongBtn = document.getElementById("cancelSongBtn");
-    const publishSongBtn = document.getElementById("publishSongBtn");
-
-    const songPopup = document.getElementById("songPopup");
-    const popupSongTitle = document.getElementById("popupSongTitle");
-    const popupSongMeta = document.getElementById("popupSongMeta");
-    const popupMuteBtn = document.getElementById("popupMuteBtn");
-    const closePopupBtn = document.getElementById("closePopupBtn");
-    const popupProgressFill = document.getElementById("popupProgressFill");
-    const popupElapsed = document.getElementById("popupElapsed");
-    const popupDuration = document.getElementById("popupDuration");
-
     let enteredPin = "";
     let isUnlocked = false;
-    let currentTab = "chats";
     let renderedCount = 0;
-    let lastReadRowIndex = 0;
-    let unreadChatCount = 0;
-    let unreadDividerInserted = false;
     let pollTimer = null;
-    let activeReply = null;
-    let favoriteSongs = [];
+    let activeReply = null; // { sender: string, text: string }
 
-    // YouTube IFrame API popup player state
-    let ytApiReady = false;
-    let ytPlayer = null;
-    let progressPollTimer = null;
-    let popupMuted = false;
-
-    window.onYouTubeIframeAPIReady = function () {
-      ytApiReady = true;
-    };
-
-    (function loadYouTubeIframeApi() {
-      if (window.YT && window.YT.Player) {
-        ytApiReady = true;
-        return;
-      }
-      const tag = document.createElement("script");
-      tag.src = "https://www.youtube.com/iframe_api";
-      document.head.appendChild(tag);
-    })();
-
-    // === IN-MEMORY UNREAD TRACKING ===
-    function updateUnreadBadgeUI() {
-      if (unreadChatCount > 0 && currentTab !== "chats") {
-        unreadChatsBadge.textContent = String(unreadChatCount);
-        unreadChatsBadge.classList.remove("hidden");
-      } else {
-        unreadChatsBadge.classList.add("hidden");
-      }
-    }
-
-    function markChatsAsRead() {
-      unreadChatCount = 0;
-      unreadDividerInserted = false;
-      lastReadRowIndex = Math.max(lastReadRowIndex, renderedCount);
-      updateUnreadBadgeUI();
-    }
-
-    // === LOCK SCREEN ===
+    // Build PIN dots dynamically to match CONFIG.PASSCODE length
     function renderPinDots(isError = false) {
       pinDotsEl.innerHTML = "";
       for (let i = 0; i < CONFIG.PASSCODE.length; i++) {
@@ -1227,29 +719,6 @@
 
     lockBtn.addEventListener("click", lockApp);
 
-    // === TAB SWITCHING ===
-    function switchTab(tabName) {
-      currentTab = tabName === "songs" ? "songs" : "chats";
-      const isChats = currentTab === "chats";
-      tabChatsBtn.classList.toggle("active", isChats);
-      tabSongsBtn.classList.toggle("active", !isChats);
-      tabChatsBtn.setAttribute("aria-selected", String(isChats));
-      tabSongsBtn.setAttribute("aria-selected", String(!isChats));
-      chatsView.classList.toggle("active", isChats);
-      songsView.classList.toggle("active", !isChats);
-      addSongFab.classList.toggle("visible", !isChats);
-
-      if (isChats) {
-        markChatsAsRead();
-        chatEl.scrollTop = chatEl.scrollHeight;
-      } else {
-        updateUnreadBadgeUI();
-      }
-    }
-
-    tabChatsBtn.addEventListener("click", () => switchTab("chats"));
-    tabSongsBtn.addEventListener("click", () => switchTab("songs"));
-
     // === AUTO-RESIZE TEXTAREA (ENTER = NEW LINE) ===
     function autoResizeInput() {
       msgInput.style.height = "auto";
@@ -1257,13 +726,15 @@
     }
 
     msgInput.addEventListener("input", autoResizeInput);
+
+    // Explicitly treat Enter as newline (default textarea behavior, prevents accidental form submit)
     msgInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.stopPropagation();
       }
     });
 
-    // === REPLY STATE ===
+    // === REPLY STATE MANAGEMENT ===
     function setReply(sender, text) {
       activeReply = {
         sender,
@@ -1284,6 +755,8 @@
 
     cancelReplyBtn.addEventListener("click", clearReply);
 
+    // Encode/Decode reply metadata cleanly within message text
+    // Format: ⟦reply:Sender|Quoted snippet⟧\nActual message
     function encodeMessageWithReply(message, reply) {
       if (!reply) return message;
       const safeSender = reply.sender.replace(/[|⟦⟧\n\r]/g, " ").trim();
@@ -1305,30 +778,6 @@
         replyText: null,
         bodyText: rawText
       };
-    }
-
-    function parseSongPayload(rawText) {
-      const match = rawText.match(/^⟦(?:song|status):([a-zA-Z0-9_-]{11})\|([^\n⟧]*)⟧$/);
-      if (!match) return null;
-      return {
-        ytId: match[1],
-        title: match[2] || "YouTube Song"
-      };
-    }
-
-    async function postToForm(sender, payloadText) {
-      const body = new URLSearchParams();
-      body.append(CONFIG.ENTRY_USER, sender);
-      body.append(CONFIG.ENTRY_MSG, payloadText);
-
-      await fetch(`https://docs.google.com/forms/d/e/${CONFIG.FORM_ID}/formResponse`, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: body.toString()
-      });
-
-      setTimeout(fetchMessages, 1000);
     }
 
     // === SWIPE RIGHT TO REPLY ===
@@ -1370,6 +819,7 @@
         }
 
         if (isSwiping) {
+          // Resistance curve after threshold
           currentX = dx <= TRIGGER_THRESHOLD
             ? dx
             : TRIGGER_THRESHOLD + (dx - TRIGGER_THRESHOLD) * 0.3;
@@ -1402,24 +852,18 @@
       rowEl.addEventListener("touchend", finishSwipe);
       rowEl.addEventListener("touchcancel", finishSwipe);
 
+      // Desktop convenience: double-click a bubble to reply
       bubbleEl.addEventListener("dblclick", () => {
         setReply(sender, cleanBodyText);
       });
     }
 
-    // === CHAT & FAVOURITE SONGS ===
+    // === CHAT LOGIC ===
     function getYouTubeId(text) {
       const match = text.match(
         /(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i
       );
       return match ? match[1] : null;
-    }
-
-    function formatTimeSec(totalSec) {
-      if (!totalSec || !isFinite(totalSec) || totalSec < 0) return "0:00";
-      const mins = Math.floor(totalSec / 60);
-      const secs = Math.floor(totalSec % 60);
-      return `${mins}:${String(secs).padStart(2, "0")}`;
     }
 
     function buildMessageText(text) {
@@ -1443,206 +887,6 @@
       return container;
     }
 
-    function renderSongsList() {
-      songsCountBadge.textContent = String(favoriteSongs.length);
-      songsCardsContainer.innerHTML = "";
-
-      if (!favoriteSongs.length) {
-        const empty = document.createElement("div");
-        empty.className = "songs-empty";
-        empty.textContent = "No favourite songs yet. Tap + to add a YouTube song.";
-        songsCardsContainer.appendChild(empty);
-        return;
-      }
-
-      favoriteSongs.forEach((song) => {
-        const card = document.createElement("div");
-        card.className = "song-card";
-
-        const thumbWrap = document.createElement("div");
-        thumbWrap.className = "song-thumb-wrap";
-
-        const img = document.createElement("img");
-        img.src = `https://img.youtube.com/vi/${song.ytId}/hqdefault.jpg`;
-        img.alt = song.title;
-        img.loading = "lazy";
-
-        const playBadge = document.createElement("div");
-        playBadge.className = "song-play-badge";
-        playBadge.textContent = "▶";
-
-        thumbWrap.appendChild(img);
-        thumbWrap.appendChild(playBadge);
-
-        const info = document.createElement("div");
-        info.className = "song-info";
-
-        const titleEl = document.createElement("div");
-        titleEl.className = "song-title";
-        titleEl.textContent = song.title || "YouTube Song";
-
-        const subEl = document.createElement("div");
-        subEl.className = "song-sub";
-        subEl.textContent = `Added by ${song.author}${song.timestamp ? " · " + song.timestamp : ""}`;
-
-        info.appendChild(titleEl);
-        info.appendChild(subEl);
-
-        card.appendChild(thumbWrap);
-        card.appendChild(info);
-        card.addEventListener("click", () => openSongPopup(song));
-        songsCardsContainer.appendChild(card);
-      });
-    }
-
-    function startSongProgressPolling() {
-      clearInterval(progressPollTimer);
-      progressPollTimer = setInterval(() => {
-        if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function" || typeof ytPlayer.getDuration !== "function") {
-          return;
-        }
-        const cur = ytPlayer.getCurrentTime() || 0;
-        const dur = ytPlayer.getDuration() || 0;
-        popupElapsed.textContent = formatTimeSec(cur);
-        if (dur > 0) {
-          popupDuration.textContent = formatTimeSec(dur);
-          popupProgressFill.style.width = `${Math.min((cur / dur) * 100, 100)}%`;
-        }
-      }, 300);
-    }
-
-    function destroySongPlayer() {
-      clearInterval(progressPollTimer);
-      progressPollTimer = null;
-      if (ytPlayer && typeof ytPlayer.destroy === "function") {
-        ytPlayer.destroy();
-      }
-      ytPlayer = null;
-      const box = document.getElementById("popupPlayerBox");
-      box.innerHTML = '<div id="ytPopupMount"></div>';
-    }
-
-    function openSongPopup(song) {
-      destroySongPlayer();
-      popupMuted = false;
-      popupMuteBtn.textContent = "Sound On";
-      popupSongTitle.textContent = song.title || "YouTube Song";
-      popupSongMeta.textContent = `Added by ${song.author}${song.timestamp ? " · " + song.timestamp : ""}`;
-      popupProgressFill.style.width = "0%";
-      popupElapsed.textContent = "0:00";
-      popupDuration.textContent = "Loading length...";
-
-      songPopup.classList.add("open");
-
-      const mountFallbackIframe = (muted) => {
-        const box = document.getElementById("popupPlayerBox");
-        box.innerHTML = "";
-        const iframe = document.createElement("iframe");
-        iframe.src = `https://www.youtube.com/embed/${song.ytId}?autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0`;
-        iframe.title = song.title;
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-        iframe.allowFullscreen = true;
-        box.appendChild(iframe);
-      };
-
-      if (!ytApiReady || !window.YT || !window.YT.Player) {
-        mountFallbackIframe(false);
-        return;
-      }
-
-      ytPlayer = new window.YT.Player("ytPopupMount", {
-        videoId: song.ytId,
-        playerVars: {
-          autoplay: 1,
-          mute: 0,
-          playsinline: 1,
-          rel: 0
-        },
-        events: {
-          onReady: (event) => {
-            event.target.unMute();
-            event.target.playVideo();
-            const dur = event.target.getDuration();
-            if (dur > 0) {
-              popupDuration.textContent = formatTimeSec(dur);
-            }
-            startSongProgressPolling();
-          },
-          onStateChange: (event) => {
-            if (event.data === window.YT.PlayerState.PLAYING) {
-              const dur = event.target.getDuration();
-              if (dur > 0) popupDuration.textContent = formatTimeSec(dur);
-              startSongProgressPolling();
-            } else if (event.data === window.YT.PlayerState.ENDED) {
-              const dur = event.target.getDuration() || 0;
-              popupProgressFill.style.width = "100%";
-              popupElapsed.textContent = formatTimeSec(dur);
-              clearInterval(progressPollTimer);
-            }
-          }
-        }
-      });
-    }
-
-    popupMuteBtn.addEventListener("click", () => {
-      popupMuted = !popupMuted;
-      popupMuteBtn.textContent = popupMuted ? "Muted (Tap for Sound)" : "Sound On";
-      if (ytPlayer && typeof ytPlayer.mute === "function" && typeof ytPlayer.unMute === "function") {
-        if (popupMuted) {
-          ytPlayer.mute();
-        } else {
-          ytPlayer.unMute();
-          ytPlayer.playVideo();
-        }
-      }
-    });
-
-    function closeSongPopup() {
-      destroySongPlayer();
-      songPopup.classList.remove("open");
-    }
-
-    closePopupBtn.addEventListener("click", closeSongPopup);
-
-    addSongFab.addEventListener("click", () => {
-      songYtInput.value = "";
-      songTitleInput.value = "";
-      songModal.classList.add("open");
-      songYtInput.focus();
-    });
-
-    cancelSongBtn.addEventListener("click", () => {
-      songModal.classList.remove("open");
-    });
-
-    publishSongBtn.addEventListener("click", async () => {
-      const ytId = getYouTubeId(songYtInput.value.trim());
-      if (!ytId) {
-        alert("Please enter a valid YouTube song, watch, Shorts, or youtu.be link.");
-        return;
-      }
-      const title = songTitleInput.value.trim().replace(/[|⟦⟧\n\r]/g, " ") || "YouTube Song";
-      const sender = userInput.value.trim() || "Anonymous";
-      const payload = `⟦song:${ytId}|${title}⟧`;
-
-      publishSongBtn.disabled = true;
-      try {
-        await postToForm(sender, payload);
-        songModal.classList.remove("open");
-      } finally {
-        publishSongBtn.disabled = false;
-      }
-    });
-
-    function insertUnreadDivider(count) {
-      if (unreadDividerInserted) return;
-      const divider = document.createElement("div");
-      divider.className = "unread-divider";
-      divider.textContent = `${count} unread message${count === 1 ? "" : "s"}`;
-      chatEl.appendChild(divider);
-      unreadDividerInserted = true;
-    }
-
     async function fetchMessages() {
       if (!isUnlocked) return;
       const url = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:json&t=${Date.now()}`;
@@ -1653,30 +897,9 @@
         const json = JSON.parse(text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1));
         const rows = json.table?.rows || [];
 
-        headerSubtext.textContent = "Swipe right on a message to reply";
-
         if (rows.length <= renderedCount) return;
 
         const currentUser = userInput.value.trim().toLowerCase();
-        let songsUpdated = false;
-        let newChatMessagesInBatch = 0;
-
-        if (currentTab !== "chats") {
-          let totalUnread = 0;
-          for (let i = lastReadRowIndex; i < rows.length; i++) {
-            const cells = rows[i]?.c;
-            if (!cells) continue;
-            const sender = String(cells[1]?.v || "Anonymous");
-            const message = String(cells[2]?.v || "");
-            if (!parseSongPayload(message) && sender.trim().toLowerCase() !== currentUser) {
-              totalUnread += 1;
-            }
-          }
-          unreadChatCount = totalUnread;
-          if (unreadChatCount > 0 && !unreadDividerInserted) {
-            insertUnreadDivider(unreadChatCount);
-          }
-        }
 
         for (let i = renderedCount; i < rows.length; i++) {
           const cells = rows[i].c;
@@ -1685,53 +908,25 @@
           const timestamp = cells[0]?.f || "";
           const sender = cells[1]?.v || "Anonymous";
           const message = String(cells[2]?.v || "");
-          const timeShort = timestamp.includes(" ") ? timestamp.split(" ")[1] : timestamp;
 
-          const parsedSong = parseSongPayload(message);
-          if (parsedSong) {
-            favoriteSongs.push({
-              author: sender,
-              ytId: parsedSong.ytId,
-              title: parsedSong.title,
-              timestamp: timeShort
-            });
-            songsUpdated = true;
-            continue;
-          }
-
-          const isMine = sender.trim().toLowerCase() === currentUser;
-          appendMessage(sender, message, timeShort, isMine);
-          if (!isMine) {
-            newChatMessagesInBatch += 1;
-          }
+          appendMessage(sender, message, timestamp, sender.trim().toLowerCase() === currentUser);
         }
 
         renderedCount = rows.length;
-
-        if (currentTab === "chats") {
-          lastReadRowIndex = Math.max(lastReadRowIndex, renderedCount);
-          unreadChatCount = 0;
-          chatEl.scrollTop = chatEl.scrollHeight;
-        } else if (newChatMessagesInBatch > 0) {
-          updateUnreadBadgeUI();
-        }
-
-        if (songsUpdated) {
-          renderSongsList();
-        }
+        chatEl.scrollTop = chatEl.scrollHeight;
       } catch (err) {
         console.error("Failed to fetch sheet:", err);
-        headerSubtext.textContent = "Connection error · retrying...";
       }
     }
 
-    function appendMessage(sender, text, timeShort, isMine) {
-      const { replySender, replyText, bodyText } = parseReplyFromMessage(text);
+    function appendMessage(sender, rawText, timestamp, isMine) {
+      const { replySender, replyText, bodyText } = parseReplyFromMessage(rawText);
       const ytId = getYouTubeId(bodyText);
 
       const row = document.createElement("div");
       row.className = `msg-row ${isMine ? "sent" : "received"}`;
 
+      // Swipe reply icon indicator
       const swipeIcon = document.createElement("div");
       swipeIcon.className = "swipe-reply-icon";
       swipeIcon.innerHTML = `
@@ -1752,6 +947,7 @@
         bubble.appendChild(senderEl);
       }
 
+      // Render quoted message block if this message is a reply
       if (replySender !== null) {
         const quotedBox = document.createElement("div");
         quotedBox.className = "quoted-msg";
@@ -1791,7 +987,7 @@
 
       const timeEl = document.createElement("span");
       timeEl.className = "time";
-      timeEl.textContent = timeShort;
+      timeEl.textContent = timestamp.includes(" ") ? timestamp.split(" ")[1] : timestamp;
       footer.appendChild(timeEl);
 
       if (isMine) {
@@ -1823,8 +1019,19 @@
       autoResizeInput();
       clearReply();
 
+      const body = new URLSearchParams();
+      body.append(CONFIG.ENTRY_USER, sender);
+      body.append(CONFIG.ENTRY_MSG, finalPayload);
+
       try {
-        await postToForm(sender, finalPayload);
+        await fetch(`https://docs.google.com/forms/d/e/${CONFIG.FORM_ID}/formResponse`, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString()
+        });
+
+        setTimeout(fetchMessages, 1000);
       } catch (err) {
         console.error("Failed to send message:", err);
       } finally {
@@ -1834,24 +1041,14 @@
     });
 
     userInput.addEventListener("change", () => {
-      const trimmed = userInput.value.trim() || "Anonymous";
-      userInput.value = trimmed;
       if (!isUnlocked) return;
       chatEl.innerHTML = "";
-      favoriteSongs = [];
       renderedCount = 0;
-      lastReadRowIndex = 0;
-      unreadChatCount = 0;
-      unreadDividerInserted = false;
-      updateUnreadBadgeUI();
-      renderSongsList();
       fetchMessages();
     });
 
-    // Initialize lock screen and songs list on load
+    // Initialize lock screen on load
     renderPinDots();
-    renderSongsList();
-    updateUnreadBadgeUI();
   </script>
 </body>
 </html>
