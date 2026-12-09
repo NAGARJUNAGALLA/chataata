@@ -17,7 +17,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #111b21;
+      background: #2b131d;
     }
 
     /* === PASSCODE LOCK SCREEN === */
@@ -25,8 +25,8 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: #111b21;
-      color: #e9edef;
+      background: radial-gradient(circle at top, #3d1828 0%, #1f0c14 100%);
+      color: #fceef3;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -53,8 +53,8 @@
       width: 60px;
       height: 60px;
       border-radius: 50%;
-      background: rgba(0, 168, 132, 0.16);
-      color: #00a884;
+      background: rgba(255, 117, 159, 0.18);
+      color: #ff759f;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -69,7 +69,7 @@
 
     .lock-subtitle {
       font-size: 2rem;
-      color: #8696a0;
+      color: #d4a3b5;
       margin-bottom: 26px;
     }
 
@@ -83,25 +83,25 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      border: 2px solid #8696a0;
+      border: 2px solid #d4a3b5;
       transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
 
     .pin-dot.filled {
-      background: #00a884;
-      border-color: #00a884;
+      background: #ff759f;
+      border-color: #ff759f;
       transform: scale(1.1);
     }
 
     .pin-dot.error {
-      background: #f15c6d;
-      border-color: #f15c6d;
+      background: #ff4d6d;
+      border-color: #ff4d6d;
     }
 
     .lock-error {
       height: 20px;
       font-size: 2rem;
-      color: #f15c6d;
+      color: #ff758f;
     }
 
     @keyframes shake {
@@ -126,8 +126,8 @@
       height: 74px;
       border-radius: 50%;
       border: none;
-      background: #202c33;
-      color: #e9edef;
+      background: rgba(255, 182, 206, 0.14);
+      color: #fceef3;
       font-size: 2rem;
       font-weight: 500;
       display: flex;
@@ -139,30 +139,147 @@
     }
 
     .key-btn:active {
-      background: #2a3942;
+      background: rgba(255, 182, 206, 0.28);
       transform: scale(0.94);
     }
 
     .key-btn.action {
       background: transparent;
       font-size: 2rem;
-      color: #8696a0;
+      color: #d4a3b5;
     }
 
-    /* === WHATSAPP MOBILE APP === */
+    /* === LOVE BIRDS ROMANTIC APP BACKGROUND === */
     .app {
+      position: relative;
       width: 100%;
       height: 100vh;
       height: 100dvh;
       display: flex;
       flex-direction: column;
-      background-color: #efeae2;
-      background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-      background-size: 18px 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(255, 194, 214, 0.55) 0%, transparent 50%),
+        linear-gradient(160deg, #fff0f5 0%, #ffe3ec 48%, #ffd6e5 100%);
     }
 
+    /* Subtle floral & heart doodle pattern overlay */
+    .app::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.38;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e87a9f' stroke-width='1.3'%3E%3Cpath d='M30 28c-3.5-4.5-10-3.5-11.5 1.5-1.5 5 4.5 9.5 11.5 14.5 7-5 13-9.5 11.5-14.5C40 24.5 33.5 23.5 30 28z'/%3E%3Ccircle cx='88' cy='34' r='3.5'/%3E%3Cpath d='M88 24v4M88 40v4M78 34h4M94 34h4M81 27l3 3M92 38l3 3M95 27l-3 3M84 38l-3 3'/%3E%3Cpath d='M82 86c-3-3.8-8.5-3-9.8 1.2-1.3 4.2 3.8 8 9.8 12.2 6-4.2 11.1-8 9.8-12.2-1.3-4.2-6.8-5-9.8-1.2z'/%3E%3Ccircle cx='34' cy='88' r='3'/%3E%3Cpath d='M34 79v4M34 93v4M25 88h4M39 88h4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+
+    /* === FLYING BALLOONS & FALLING FLOWERS LAYER === */
+    .romantic-sky {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Light Pink Balloon */
+    .balloon {
+      position: absolute;
+      bottom: -140px;
+      border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 182, 206, 0.72) 35%, rgba(244, 124, 164, 0.68) 100%);
+      box-shadow: inset -6px -10px 16px rgba(219, 88, 134, 0.25), 0 6px 14px rgba(235, 118, 158, 0.18);
+      animation: floatUp linear infinite;
+    }
+
+    /* Balloon Knot */
+    .balloon::before {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 7px solid rgba(240, 118, 160, 0.75);
+    }
+
+    /* Balloon String */
+    .balloon::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: 1.5px;
+      height: 58px;
+      background: linear-gradient(to bottom, rgba(219, 98, 140, 0.55), transparent);
+      transform-origin: top center;
+      animation: stringWave 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(-3deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.92;
+      }
+      50% {
+        transform: translateY(-55vh) translateX(18px) rotate(3deg);
+      }
+      90% {
+        opacity: 0.88;
+      }
+      100% {
+        transform: translateY(-122vh) translateX(-14px) rotate(-2deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes stringWave {
+      0% { transform: rotate(-6deg); }
+      100% { transform: rotate(6deg); }
+    }
+
+    /* Floating Pink Flowers */
+    .flower {
+      position: absolute;
+      top: -60px;
+      pointer-events: none;
+      opacity: 0.85;
+      animation: driftFlower linear infinite;
+      filter: drop-shadow(0 2px 4px rgba(219, 94, 138, 0.2));
+    }
+
+    @keyframes driftFlower {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.88;
+      }
+      50% {
+        transform: translateY(52vh) translateX(26px) rotate(180deg) scale(1);
+      }
+      88% {
+        opacity: 0.82;
+      }
+      100% {
+        transform: translateY(112vh) translateX(-20px) rotate(360deg) scale(0.92);
+        opacity: 0;
+      }
+    }
+
+    /* === HEADER === */
     .header {
-      background: #008069;
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(90deg, #d84b7a 0%, #e66791 100%);
       color: #ffffff;
       height: 58px;
       padding: 0 10px;
@@ -170,8 +287,7 @@
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-      z-index: 10;
+      box-shadow: 0 2px 8px rgba(184, 55, 98, 0.24);
     }
 
     .header-left {
@@ -197,14 +313,15 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: #dfe5e7;
-      color: #54656f;
+      background: #ffe3ec;
+      color: #d84b7a;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     }
 
     .chat-meta {
@@ -223,7 +340,7 @@
 
     .chat-status {
       font-size: 2rem;
-      color: #d9f3ee;
+      color: #ffe3ec;
     }
 
     .header-right {
@@ -234,7 +351,7 @@
     }
 
     .name-input {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.22);
       border: none;
       color: #ffffff;
       padding: 5px 10px;
@@ -243,9 +360,12 @@
       font-size: 2rem;
       outline: none;
     }
-    .name-input::placeholder { color: #d9f3ee; }
+    .name-input::placeholder { color: #ffe3ec; }
 
+    /* === CHAT AREA === */
     .chat {
+      position: relative;
+      z-index: 5;
       flex: 1;
       padding: 12px 10px 16px;
       overflow-y: auto;
@@ -278,7 +398,7 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(216, 75, 122, 0.35);
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -292,22 +412,23 @@
       position: relative;
       max-width: 82%;
       padding: 7px 10px 6px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 2rem;
       line-height: 1.38;
       word-wrap: break-word;
-      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.13);
+      box-shadow: 0 1px 3px rgba(173, 66, 104, 0.14);
       will-change: transform;
       user-select: none;
+      backdrop-filter: blur(4px);
     }
 
     .msg.received {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.94);
       border-top-left-radius: 2px;
     }
 
     .msg.sent {
-      background: #d9fdd3;
+      background: rgba(255, 224, 235, 0.96);
       border-top-right-radius: 2px;
     }
 
@@ -317,8 +438,8 @@
 
     /* Quoted message inside bubble */
     .quoted-msg {
-      background: rgba(0, 0, 0, 0.055);
-      border-left: 4px solid #00a884;
+      background: rgba(216, 75, 122, 0.08);
+      border-left: 4px solid #e05684;
       border-radius: 6px;
       padding: 5px 8px;
       margin-bottom: 5px;
@@ -327,13 +448,13 @@
 
     .quoted-sender {
       font-weight: 700;
-      color: #008069;
+      color: #c93b6b;
       font-size: 2rem;
       margin-bottom: 1px;
     }
 
     .quoted-text {
-      color: #54656f;
+      color: #6d4c58;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -344,17 +465,18 @@
     .sender {
       font-size: 2rem;
       font-weight: 700;
-      color: #008069;
+      color: #d84b7a;
       margin-bottom: 2px;
     }
 
     .msg-text {
       white-space: pre-wrap;
       user-select: text;
+      color: #2b1820;
     }
 
     .msg-text a {
-      color: #027eb5;
+      color: #c93b6b;
       text-decoration: none;
       word-break: break-all;
     }
@@ -385,17 +507,19 @@
 
     .time {
       font-size: 0.68rem;
-      color: #667781;
+      color: #8c6271;
     }
 
     .ticks {
       font-size: 0.75rem;
-      color: #53bdeb;
+      color: #e05684;
       line-height: 1;
     }
 
     /* === INPUT BAR & REPLY PREVIEW === */
     .input-bar {
+      position: relative;
+      z-index: 10;
       display: flex;
       align-items: flex-end;
       gap: 8px;
@@ -408,10 +532,10 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.95);
       border-radius: 22px;
       padding: 6px 12px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 6px rgba(184, 55, 98, 0.14);
       min-width: 0;
     }
 
@@ -419,8 +543,8 @@
       display: none;
       align-items: center;
       justify-content: space-between;
-      background: #f0f2f5;
-      border-left: 4px solid #00a884;
+      background: #fff0f5;
+      border-left: 4px solid #e05684;
       border-radius: 8px;
       padding: 6px 8px;
       margin-bottom: 6px;
@@ -439,12 +563,12 @@
     .reply-banner-sender {
       font-size: 2rem;
       font-weight: 700;
-      color: #008069;
+      color: #d84b7a;
     }
 
     .reply-banner-text {
       font-size: 2rem;
-      color: #54656f;
+      color: #6d4c58;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -453,7 +577,7 @@
     .reply-close-btn {
       background: none;
       border: none;
-      color: #667781;
+      color: #8c6271;
       font-size: 2rem;
       line-height: 1;
       cursor: pointer;
@@ -468,7 +592,7 @@
     }
 
     .pill-icon {
-      color: #54656f;
+      color: #d84b7a;
       display: flex;
       align-items: center;
       flex-shrink: 0;
@@ -483,7 +607,7 @@
       line-height: 1.35;
       padding: 5px 2px;
       background: transparent;
-      color: #111b21;
+      color: #2b1820;
       resize: none;
       max-height: 120px;
       overflow-y: auto;
@@ -494,14 +618,14 @@
       height: 46px;
       border-radius: 50%;
       border: none;
-      background: #00a884;
+      background: linear-gradient(135deg, #e66791 0%, #d84b7a 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 2px 6px rgba(216, 75, 122, 0.35);
     }
     .send-btn:active { transform: scale(0.95); }
     .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -548,6 +672,9 @@
 
   <!-- WHATSAPP MOBILE UI -->
   <div class="app">
+    <!-- ROMANTIC ANIMATED BACKGROUND (BALLOONS & FLOWERS) -->
+    <div id="romanticSky" class="romantic-sky" aria-hidden="true"></div>
+
     <header class="header">
       <div class="header-left">
         <button class="icon-btn" type="button" aria-label="Back">
@@ -555,7 +682,7 @@
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
         </button>
-        <div class="avatar"></div>
+        <div class="avatar">🕊️</div>
         <div class="chat-meta">
           <div class="chat-title">A & A</div>
           <div class="chat-status"></div>
@@ -587,11 +714,8 @@
 
         <div class="input-row">
           <span class="pill-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-              <line x1="9" y1="9" x2="9.01" y2="9" />
-              <line x1="15" y1="9" x2="15.01" y2="9" />
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
           </span>
           <textarea id="msgInput" rows="1" placeholder="Message" autocomplete="off" required></textarea>
@@ -622,6 +746,7 @@
     const lockErrorEl = document.getElementById("lockError");
     const keypadEl = document.getElementById("keypad");
     const lockBtn = document.getElementById("lockBtn");
+    const romanticSky = document.getElementById("romanticSky");
 
     const chatEl = document.getElementById("chat");
     const formEl = document.getElementById("chatForm");
@@ -638,7 +763,55 @@
     let isUnlocked = false;
     let renderedCount = 0;
     let pollTimer = null;
-    let activeReply = null; // { sender: string, text: string }
+    let activeReply = null;
+
+    // === GENERATE LIGHT PINK FLYING BALLOONS & FLOATING FLOWERS ===
+    function initRomanticDecor() {
+      // 1. Light Pink Balloons
+      const balloonCount = 9;
+      for (let i = 0; i < balloonCount; i++) {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        const width = 34 + Math.random() * 24;
+        b.style.width = `${width}px`;
+        b.style.height = `${width * 1.22}px`;
+        b.style.left = `${4 + Math.random() * 88}%`;
+        b.style.animationDuration = `${14 + Math.random() * 12}s`;
+        b.style.animationDelay = `${-Math.random() * 20}s`;
+        romanticSky.appendChild(b);
+      }
+
+      // 2. Soft Pink Blossoms / Flowers
+      const flowerCount = 12;
+      const flowerSVG = `
+        <svg viewBox="0 0 32 32" width="100%" height="100%">
+          <g fill="#ff9ebb">
+            <ellipse cx="16" cy="7" rx="4.2" ry="6.5"/>
+            <ellipse cx="16" cy="25" rx="4.2" ry="6.5"/>
+            <ellipse cx="7" cy="16" rx="6.5" ry="4.2"/>
+            <ellipse cx="25" cy="16" rx="6.5" ry="4.2"/>
+            <ellipse cx="9.8" cy="9.8" rx="4.2" ry="6.2" transform="rotate(-45 9.8 9.8)"/>
+            <ellipse cx="22.2" cy="22.2" rx="4.2" ry="6.2" transform="rotate(-45 22.2 22.2)"/>
+            <ellipse cx="22.2" cy="9.8" rx="4.2" ry="6.2" transform="rotate(45 22.2 9.8)"/>
+            <ellipse cx="9.8" cy="22.2" rx="4.2" ry="6.2" transform="rotate(45 9.8 22.2)"/>
+          </g>
+          <circle cx="16" cy="16" r="3.6" fill="#ffd166"/>
+        </svg>
+      `;
+
+      for (let i = 0; i < flowerCount; i++) {
+        const f = document.createElement("div");
+        f.className = "flower";
+        const size = 18 + Math.random() * 14;
+        f.style.width = `${size}px`;
+        f.style.height = `${size}px`;
+        f.style.left = `${2 + Math.random() * 94}%`;
+        f.style.animationDuration = `${12 + Math.random() * 11}s`;
+        f.style.animationDelay = `${-Math.random() * 18}s`;
+        f.innerHTML = flowerSVG;
+        romanticSky.appendChild(f);
+      }
+    }
 
     // Build PIN dots dynamically to match CONFIG.PASSCODE length
     function renderPinDots(isError = false) {
@@ -727,7 +900,6 @@
 
     msgInput.addEventListener("input", autoResizeInput);
 
-    // Explicitly treat Enter as newline (default textarea behavior, prevents accidental form submit)
     msgInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.stopPropagation();
@@ -755,8 +927,6 @@
 
     cancelReplyBtn.addEventListener("click", clearReply);
 
-    // Encode/Decode reply metadata cleanly within message text
-    // Format: ⟦reply:Sender|Quoted snippet⟧\nActual message
     function encodeMessageWithReply(message, reply) {
       if (!reply) return message;
       const safeSender = reply.sender.replace(/[|⟦⟧\n\r]/g, " ").trim();
@@ -819,7 +989,6 @@
         }
 
         if (isSwiping) {
-          // Resistance curve after threshold
           currentX = dx <= TRIGGER_THRESHOLD
             ? dx
             : TRIGGER_THRESHOLD + (dx - TRIGGER_THRESHOLD) * 0.3;
@@ -852,7 +1021,6 @@
       rowEl.addEventListener("touchend", finishSwipe);
       rowEl.addEventListener("touchcancel", finishSwipe);
 
-      // Desktop convenience: double-click a bubble to reply
       bubbleEl.addEventListener("dblclick", () => {
         setReply(sender, cleanBodyText);
       });
@@ -926,7 +1094,6 @@
       const row = document.createElement("div");
       row.className = `msg-row ${isMine ? "sent" : "received"}`;
 
-      // Swipe reply icon indicator
       const swipeIcon = document.createElement("div");
       swipeIcon.className = "swipe-reply-icon";
       swipeIcon.innerHTML = `
@@ -947,7 +1114,6 @@
         bubble.appendChild(senderEl);
       }
 
-      // Render quoted message block if this message is a reply
       if (replySender !== null) {
         const quotedBox = document.createElement("div");
         quotedBox.className = "quoted-msg";
@@ -1047,8 +1213,9 @@
       fetchMessages();
     });
 
-    // Initialize lock screen on load
+    // Initialize lock screen and background animations on load
     renderPinDots();
+    initRomanticDecor();
   </script>
 </body>
 </html>
