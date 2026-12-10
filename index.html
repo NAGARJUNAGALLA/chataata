@@ -5,6 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>WhatsApp Mobile Clone</title>
   <style>
+    :root {
+      --bg-gradient:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(255, 194, 214, 0.55) 0%, transparent 50%),
+        linear-gradient(160deg, #fff0f5 0%, #ffe3ec 48%, #ffd6e5 100%);
+      --doodle-color: %23e87a9f;
+      --balloon-bg: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 182, 206, 0.72) 35%, rgba(244, 124, 164, 0.68) 100%);
+      --balloon-knot: rgba(240, 118, 160, 0.75);
+      --balloon-string: rgba(219, 98, 140, 0.55);
+      --flower-petal: #ff9ebb;
+      --header-bg: linear-gradient(90deg, #d84b7a 0%, #e66791 100%);
+      --header-shadow: rgba(184, 55, 98, 0.24);
+      --avatar-bg: #ffe3ec;
+      --avatar-text: #d84b7a;
+      --msg-received: rgba(255, 255, 255, 0.94);
+      --msg-sent: rgba(255, 224, 235, 0.96);
+      --msg-text: #2b1820;
+      --msg-meta: #8c6271;
+      --accent: #d84b7a;
+      --accent-soft: rgba(216, 75, 122, 0.08);
+      --input-bg: rgba(255, 255, 255, 0.95);
+      --reply-bg: #fff0f5;
+      --send-btn-bg: linear-gradient(135deg, #e66791 0%, #d84b7a 100%);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -149,7 +174,7 @@
       color: #d4a3b5;
     }
 
-    /* === LOVE BIRDS ROMANTIC APP BACKGROUND === */
+    /* === DYNAMIC APP BACKGROUND === */
     .app {
       position: relative;
       width: 100%;
@@ -158,10 +183,8 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.65) 0%, transparent 45%),
-        radial-gradient(circle at 82% 75%, rgba(255, 194, 214, 0.55) 0%, transparent 50%),
-        linear-gradient(160deg, #fff0f5 0%, #ffe3ec 48%, #ffd6e5 100%);
+      background: var(--bg-gradient);
+      transition: background 0.4s ease;
     }
 
     /* Subtle floral & heart doodle pattern overlay */
@@ -171,9 +194,34 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.38;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e87a9f' stroke-width='1.3'%3E%3Cpath d='M30 28c-3.5-4.5-10-3.5-11.5 1.5-1.5 5 4.5 9.5 11.5 14.5 7-5 13-9.5 11.5-14.5C40 24.5 33.5 23.5 30 28z'/%3E%3Ccircle cx='88' cy='34' r='3.5'/%3E%3Cpath d='M88 24v4M88 40v4M78 34h4M94 34h4M81 27l3 3M92 38l3 3M95 27l-3 3M84 38l-3 3'/%3E%3Cpath d='M82 86c-3-3.8-8.5-3-9.8 1.2-1.3 4.2 3.8 8 9.8 12.2 6-4.2 11.1-8 9.8-12.2-1.3-4.2-6.8-5-9.8-1.2z'/%3E%3Ccircle cx='34' cy='88' r='3'/%3E%3Cpath d='M34 79v4M34 93v4M25 88h4M39 88h4'/%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23999999' stroke-width='1.3'%3E%3Cpath d='M30 28c-3.5-4.5-10-3.5-11.5 1.5-1.5 5 4.5 9.5 11.5 14.5 7-5 13-9.5 11.5-14.5C40 24.5 33.5 23.5 30 28z'/%3E%3Ccircle cx='88' cy='34' r='3.5'/%3E%3Cpath d='M88 24v4M88 40v4M78 34h4M94 34h4M81 27l3 3M92 38l3 3M95 27l-3 3M84 38l-3 3'/%3E%3Cpath d='M82 86c-3-3.8-8.5-3-9.8 1.2-1.3 4.2 3.8 8 9.8 12.2 6-4.2 11.1-8 9.8-12.2-1.3-4.2-6.8-5-9.8-1.2z'/%3E%3Ccircle cx='34' cy='88' r='3'/%3E%3Cpath d='M34 79v4M34 93v4M25 88h4M39 88h4'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 120px 120px;
+      mix-blend-mode: overlay;
+    }
+
+    /* === THEME TOAST INDICATOR === */
+    .theme-toast {
+      position: absolute;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 30;
+      background: rgba(20, 20, 20, 0.78);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      backdrop-filter: blur(6px);
+    }
+
+    .theme-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     /* === FLYING BALLOONS & FALLING FLOWERS LAYER === */
@@ -185,17 +233,16 @@
       z-index: 1;
     }
 
-    /* Light Pink Balloon */
     .balloon {
       position: absolute;
       bottom: -140px;
       border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
-      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 182, 206, 0.72) 35%, rgba(244, 124, 164, 0.68) 100%);
-      box-shadow: inset -6px -10px 16px rgba(219, 88, 134, 0.25), 0 6px 14px rgba(235, 118, 158, 0.18);
+      background: var(--balloon-bg);
+      box-shadow: inset -6px -10px 16px rgba(0, 0, 0, 0.08), 0 6px 14px rgba(0, 0, 0, 0.08);
       animation: floatUp linear infinite;
+      transition: background 0.4s ease;
     }
 
-    /* Balloon Knot */
     .balloon::before {
       content: "";
       position: absolute;
@@ -204,10 +251,9 @@
       transform: translateX(-50%);
       border-left: 5px solid transparent;
       border-right: 5px solid transparent;
-      border-bottom: 7px solid rgba(240, 118, 160, 0.75);
+      border-bottom: 7px solid var(--balloon-knot);
     }
 
-    /* Balloon String */
     .balloon::after {
       content: "";
       position: absolute;
@@ -215,29 +261,17 @@
       left: 50%;
       width: 1.5px;
       height: 58px;
-      background: linear-gradient(to bottom, rgba(219, 98, 140, 0.55), transparent);
+      background: linear-gradient(to bottom, var(--balloon-string), transparent);
       transform-origin: top center;
       animation: stringWave 3.2s ease-in-out infinite alternate;
     }
 
     @keyframes floatUp {
-      0% {
-        transform: translateY(0) translateX(0) rotate(-3deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: 0.92;
-      }
-      50% {
-        transform: translateY(-55vh) translateX(18px) rotate(3deg);
-      }
-      90% {
-        opacity: 0.88;
-      }
-      100% {
-        transform: translateY(-122vh) translateX(-14px) rotate(-2deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) translateX(0) rotate(-3deg); opacity: 0; }
+      10% { opacity: 0.92; }
+      50% { transform: translateY(-55vh) translateX(18px) rotate(3deg); }
+      90% { opacity: 0.88; }
+      100% { transform: translateY(-122vh) translateX(-14px) rotate(-2deg); opacity: 0; }
     }
 
     @keyframes stringWave {
@@ -245,41 +279,33 @@
       100% { transform: rotate(6deg); }
     }
 
-    /* Floating Pink Flowers */
     .flower {
       position: absolute;
       top: -60px;
       pointer-events: none;
       opacity: 0.85;
       animation: driftFlower linear infinite;
-      filter: drop-shadow(0 2px 4px rgba(219, 94, 138, 0.2));
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+    }
+
+    .flower-petals {
+      fill: var(--flower-petal);
+      transition: fill 0.4s ease;
     }
 
     @keyframes driftFlower {
-      0% {
-        transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.88;
-      }
-      50% {
-        transform: translateY(52vh) translateX(26px) rotate(180deg) scale(1);
-      }
-      88% {
-        opacity: 0.82;
-      }
-      100% {
-        transform: translateY(112vh) translateX(-20px) rotate(360deg) scale(0.92);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.9); opacity: 0; }
+      12% { opacity: 0.88; }
+      50% { transform: translateY(52vh) translateX(26px) rotate(180deg) scale(1); }
+      88% { opacity: 0.82; }
+      100% { transform: translateY(112vh) translateX(-20px) rotate(360deg) scale(0.92); opacity: 0; }
     }
 
     /* === HEADER === */
     .header {
       position: relative;
       z-index: 10;
-      background: linear-gradient(90deg, #d84b7a 0%, #e66791 100%);
+      background: var(--header-bg);
       color: #ffffff;
       height: 58px;
       padding: 0 10px;
@@ -287,7 +313,8 @@
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(184, 55, 98, 0.24);
+      box-shadow: 0 2px 8px var(--header-shadow);
+      transition: background 0.4s ease;
     }
 
     .header-left {
@@ -307,14 +334,21 @@
       justify-content: center;
       padding: 6px;
       cursor: pointer;
+      border-radius: 50%;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:active {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(0.92);
     }
 
     .avatar {
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: #ffe3ec;
-      color: #d84b7a;
+      background: var(--avatar-bg);
+      color: var(--avatar-text);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -340,13 +374,13 @@
 
     .chat-status {
       font-size: 2rem;
-      color: #ffe3ec;
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       flex-shrink: 0;
     }
 
@@ -356,11 +390,11 @@
       color: #ffffff;
       padding: 5px 10px;
       border-radius: 14px;
-      width: 96px;
+      width: 88px;
       font-size: 2rem;
       outline: none;
     }
-    .name-input::placeholder { color: #ffe3ec; }
+    .name-input::placeholder { color: rgba(255, 255, 255, 0.8); }
 
     /* === CHAT AREA === */
     .chat {
@@ -384,13 +418,8 @@
       touch-action: pan-y;
     }
 
-    .msg-row.sent {
-      justify-content: flex-end;
-    }
-
-    .msg-row.received {
-      justify-content: flex-start;
-    }
+    .msg-row.sent { justify-content: flex-end; }
+    .msg-row.received { justify-content: flex-start; }
 
     .swipe-reply-icon {
       position: absolute;
@@ -398,7 +427,7 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(216, 75, 122, 0.35);
+      background: var(--accent);
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -416,19 +445,20 @@
       font-size: 2rem;
       line-height: 1.38;
       word-wrap: break-word;
-      box-shadow: 0 1px 3px rgba(173, 66, 104, 0.14);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
       will-change: transform;
       user-select: none;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
+      transition: background 0.4s ease, color 0.4s ease;
     }
 
     .msg.received {
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--msg-received);
       border-top-left-radius: 2px;
     }
 
     .msg.sent {
-      background: rgba(255, 224, 235, 0.96);
+      background: var(--msg-sent);
       border-top-right-radius: 2px;
     }
 
@@ -436,10 +466,9 @@
       width: min(82%, 420px);
     }
 
-    /* Quoted message inside bubble */
     .quoted-msg {
-      background: rgba(216, 75, 122, 0.08);
-      border-left: 4px solid #e05684;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
       border-radius: 6px;
       padding: 5px 8px;
       margin-bottom: 5px;
@@ -448,13 +477,13 @@
 
     .quoted-sender {
       font-weight: 700;
-      color: #c93b6b;
+      color: var(--accent);
       font-size: 2rem;
       margin-bottom: 1px;
     }
 
     .quoted-text {
-      color: #6d4c58;
+      color: var(--msg-meta);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -465,18 +494,18 @@
     .sender {
       font-size: 2rem;
       font-weight: 700;
-      color: #d84b7a;
+      color: var(--accent);
       margin-bottom: 2px;
     }
 
     .msg-text {
       white-space: pre-wrap;
       user-select: text;
-      color: #2b1820;
+      color: var(--msg-text);
     }
 
     .msg-text a {
-      color: #c93b6b;
+      color: var(--accent);
       text-decoration: none;
       word-break: break-all;
     }
@@ -507,12 +536,12 @@
 
     .time {
       font-size: 0.68rem;
-      color: #8c6271;
+      color: var(--msg-meta);
     }
 
     .ticks {
       font-size: 0.75rem;
-      color: #e05684;
+      color: var(--accent);
       line-height: 1;
     }
 
@@ -532,43 +561,39 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      background: rgba(255, 255, 255, 0.95);
+      background: var(--input-bg);
       border-radius: 22px;
       padding: 6px 12px;
-      box-shadow: 0 2px 6px rgba(184, 55, 98, 0.14);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
       min-width: 0;
+      transition: background 0.4s ease;
     }
 
     .reply-banner {
       display: none;
       align-items: center;
       justify-content: space-between;
-      background: #fff0f5;
-      border-left: 4px solid #e05684;
+      background: var(--reply-bg);
+      border-left: 4px solid var(--accent);
       border-radius: 8px;
       padding: 6px 8px;
       margin-bottom: 6px;
       gap: 8px;
     }
 
-    .reply-banner.active {
-      display: flex;
-    }
+    .reply-banner.active { display: flex; }
 
-    .reply-banner-content {
-      min-width: 0;
-      flex: 1;
-    }
+    .reply-banner-content { min-width: 0; flex: 1; }
 
     .reply-banner-sender {
       font-size: 2rem;
       font-weight: 700;
-      color: #d84b7a;
+      color: var(--accent);
     }
 
     .reply-banner-text {
       font-size: 2rem;
-      color: #6d4c58;
+      color: var(--msg-meta);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -577,7 +602,7 @@
     .reply-close-btn {
       background: none;
       border: none;
-      color: #8c6271;
+      color: var(--msg-meta);
       font-size: 2rem;
       line-height: 1;
       cursor: pointer;
@@ -592,11 +617,12 @@
     }
 
     .pill-icon {
-      color: #d84b7a;
+      color: var(--accent);
       display: flex;
       align-items: center;
       flex-shrink: 0;
       margin-bottom: 5px;
+      transition: color 0.4s ease;
     }
 
     .input-row textarea {
@@ -607,7 +633,7 @@
       line-height: 1.35;
       padding: 5px 2px;
       background: transparent;
-      color: #2b1820;
+      color: var(--msg-text);
       resize: none;
       max-height: 120px;
       overflow-y: auto;
@@ -618,14 +644,15 @@
       height: 46px;
       border-radius: 50%;
       border: none;
-      background: linear-gradient(135deg, #e66791 0%, #d84b7a 100%);
+      background: var(--send-btn-bg);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(216, 75, 122, 0.35);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: background 0.4s ease, transform 0.1s ease;
     }
     .send-btn:active { transform: scale(0.95); }
     .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -672,7 +699,7 @@
 
   <!-- WHATSAPP MOBILE UI -->
   <div class="app">
-    <!-- ROMANTIC ANIMATED BACKGROUND (BALLOONS & FLOWERS) -->
+    <div id="themeToast" class="theme-toast"></div>
     <div id="romanticSky" class="romantic-sky" aria-hidden="true"></div>
 
     <header class="header">
@@ -691,6 +718,15 @@
 
       <div class="header-right">
         <input id="username" class="name-input" type="text" placeholder="Your name" value="Alex" />
+        <button id="themeBtn" class="icon-btn" type="button" title="Switch background theme" aria-label="Switch background theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+          </svg>
+        </button>
         <button id="lockBtn" class="icon-btn" type="button" title="Lock chat" aria-label="Lock chat">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
@@ -733,7 +769,7 @@
   <script>
     // === REPLACE THESE WITH YOUR OWN VALUES ===
     const CONFIG = {
-      PASSCODE: "1988",                   // Numeric passcode (any length)
+      PASSCODE: "1988",
       FORM_ID: "1FAIpQLSeesL-clpqKrzp30aD4l9lMy7iQCfYteVrGxwxHiicHbTbojQ",
       ENTRY_USER: "entry.2105138594",
       ENTRY_MSG: "entry.1510662603",
@@ -741,11 +777,132 @@
       POLL_MS: 3000
     };
 
+    // === BACKGROUND & COLOR THEMES ===
+    const THEMES = [
+      {
+        name: "Blush Pink",
+        vars: {
+          "--bg-gradient": "radial-gradient(circle at 18% 20%, rgba(255,255,255,0.65) 0%, transparent 45%), radial-gradient(circle at 82% 75%, rgba(255,194,214,0.55) 0%, transparent 50%), linear-gradient(160deg, #fff0f5 0%, #ffe3ec 48%, #ffd6e5 100%)",
+          "--balloon-bg": "radial-gradient(circle at 30% 28%, rgba(255,255,255,0.85) 0%, rgba(255,182,206,0.72) 35%, rgba(244,124,164,0.68) 100%)",
+          "--balloon-knot": "rgba(240,118,160,0.75)",
+          "--balloon-string": "rgba(219,98,140,0.55)",
+          "--flower-petal": "#ff9ebb",
+          "--header-bg": "linear-gradient(90deg, #d84b7a 0%, #e66791 100%)",
+          "--header-shadow": "rgba(184,55,98,0.24)",
+          "--avatar-bg": "#ffe3ec",
+          "--avatar-text": "#d84b7a",
+          "--msg-received": "rgba(255,255,255,0.94)",
+          "--msg-sent": "rgba(255,224,235,0.96)",
+          "--msg-text": "#2b1820",
+          "--msg-meta": "#8c6271",
+          "--accent": "#d84b7a",
+          "--accent-soft": "rgba(216,75,122,0.08)",
+          "--input-bg": "rgba(255,255,255,0.95)",
+          "--reply-bg": "#fff0f5",
+          "--send-btn-bg": "linear-gradient(135deg, #e66791 0%, #d84b7a 100%)"
+        }
+      },
+      {
+        name: "Lavender Dream",
+        vars: {
+          "--bg-gradient": "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.7) 0%, transparent 45%), linear-gradient(160deg, #f5f0ff 0%, #eae0ff 50%, #dcd0ff 100%)",
+          "--balloon-bg": "radial-gradient(circle at 30% 28%, rgba(255,255,255,0.85) 0%, rgba(196,174,255,0.72) 35%, rgba(145,112,235,0.68) 100%)",
+          "--balloon-knot": "rgba(145,112,235,0.75)",
+          "--balloon-string": "rgba(128,90,213,0.55)",
+          "--flower-petal": "#b794f4",
+          "--header-bg": "linear-gradient(90deg, #6b46c1 0%, #805ad5 100%)",
+          "--header-shadow": "rgba(107,70,193,0.24)",
+          "--avatar-bg": "#ede9fe",
+          "--avatar-text": "#6b46c1",
+          "--msg-received": "rgba(255,255,255,0.94)",
+          "--msg-sent": "rgba(237,233,254,0.96)",
+          "--msg-text": "#221833",
+          "--msg-meta": "#6b5b87",
+          "--accent": "#6b46c1",
+          "--accent-soft": "rgba(107,70,193,0.08)",
+          "--input-bg": "rgba(255,255,255,0.95)",
+          "--reply-bg": "#f5f0ff",
+          "--send-btn-bg": "linear-gradient(135deg, #805ad5 0%, #6b46c1 100%)"
+        }
+      },
+      {
+        name: "Mint Breeze",
+        vars: {
+          "--bg-gradient": "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.7) 0%, transparent 45%), linear-gradient(160deg, #eefbf5 0%, #d8f3e5 50%, #c2ebd6 100%)",
+          "--balloon-bg": "radial-gradient(circle at 30% 28%, rgba(255,255,255,0.85) 0%, rgba(134,224,184,0.72) 35%, rgba(56,178,130,0.68) 100%)",
+          "--balloon-knot": "rgba(56,178,130,0.75)",
+          "--balloon-string": "rgba(47,133,90,0.55)",
+          "--flower-petal": "#68d391",
+          "--header-bg": "linear-gradient(90deg, #0f766e 0%, #14968c 100%)",
+          "--header-shadow": "rgba(15,118,110,0.24)",
+          "--avatar-bg": "#d1fae5",
+          "--avatar-text": "#0f766e",
+          "--msg-received": "rgba(255,255,255,0.94)",
+          "--msg-sent": "rgba(217,253,211,0.96)",
+          "--msg-text": "#132a23",
+          "--msg-meta": "#52756a",
+          "--accent": "#0f766e",
+          "--accent-soft": "rgba(15,118,110,0.08)",
+          "--input-bg": "rgba(255,255,255,0.95)",
+          "--reply-bg": "#eefbf5",
+          "--send-btn-bg": "linear-gradient(135deg, #14968c 0%, #0f766e 100%)"
+        }
+      },
+      {
+        name: "Sunset Peach",
+        vars: {
+          "--bg-gradient": "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.7) 0%, transparent 45%), linear-gradient(160deg, #fff5eb 0%, #ffe4cc 50%, #ffd2b3 100%)",
+          "--balloon-bg": "radial-gradient(circle at 30% 28%, rgba(255,255,255,0.85) 0%, rgba(255,183,138,0.72) 35%, rgba(237,118,75,0.68) 100%)",
+          "--balloon-knot": "rgba(237,118,75,0.75)",
+          "--balloon-string": "rgba(221,107,32,0.55)",
+          "--flower-petal": "#f6ad55",
+          "--header-bg": "linear-gradient(90deg, #c05621 0%, #dd6b20 100%)",
+          "--header-shadow": "rgba(192,86,33,0.24)",
+          "--avatar-bg": "#feebc8",
+          "--avatar-text": "#c05621",
+          "--msg-received": "rgba(255,255,255,0.94)",
+          "--msg-sent": "rgba(254,235,200,0.96)",
+          "--msg-text": "#2d1a10",
+          "--msg-meta": "#7d5b49",
+          "--accent": "#c05621",
+          "--accent-soft": "rgba(192,86,33,0.08)",
+          "--input-bg": "rgba(255,255,255,0.95)",
+          "--reply-bg": "#fff5eb",
+          "--send-btn-bg": "linear-gradient(135deg, #dd6b20 0%, #c05621 100%)"
+        }
+      },
+      {
+        name: "Midnight Starlight",
+        vars: {
+          "--bg-gradient": "radial-gradient(circle at 20% 15%, #261b47 0%, #130f26 55%, #090714 100%)",
+          "--balloon-bg": "radial-gradient(circle at 30% 28%, rgba(255,255,255,0.55) 0%, rgba(167,139,250,0.42) 35%, rgba(109,40,217,0.45) 100%)",
+          "--balloon-knot": "rgba(139,92,246,0.6)",
+          "--balloon-string": "rgba(167,139,250,0.4)",
+          "--flower-petal": "#fbbf24",
+          "--header-bg": "linear-gradient(90deg, #1e1638 0%, #2e2157 100%)",
+          "--header-shadow": "rgba(0,0,0,0.45)",
+          "--avatar-bg": "#3b2a6e",
+          "--avatar-text": "#f3e8ff",
+          "--msg-received": "rgba(38, 30, 66, 0.92)",
+          "--msg-sent": "rgba(76, 46, 133, 0.92)",
+          "--msg-text": "#f5f3ff",
+          "--msg-meta": "#b8add9",
+          "--accent": "#c084fc",
+          "--accent-soft": "rgba(192,132,252,0.14)",
+          "--input-bg": "rgba(38, 30, 66, 0.95)",
+          "--reply-bg": "rgba(26, 20, 48, 0.95)",
+          "--send-btn-bg": "linear-gradient(135deg, #9333ea 0%, #7e22ce 100%)"
+        }
+      }
+    ];
+
     const lockScreen = document.getElementById("lockScreen");
     const pinDotsEl = document.getElementById("pinDots");
     const lockErrorEl = document.getElementById("lockError");
     const keypadEl = document.getElementById("keypad");
     const lockBtn = document.getElementById("lockBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const themeToast = document.getElementById("themeToast");
     const romanticSky = document.getElementById("romanticSky");
 
     const chatEl = document.getElementById("chat");
@@ -764,10 +921,35 @@
     let renderedCount = 0;
     let pollTimer = null;
     let activeReply = null;
+    let currentThemeIndex = parseInt(localStorage.getItem("chat_theme_idx") || "0", 10) % THEMES.length;
+    let toastTimer = null;
 
-    // === GENERATE LIGHT PINK FLYING BALLOONS & FLOATING FLOWERS ===
+    // === APPLY & SWITCH THEMES ===
+    function applyTheme(index, showNotification = false) {
+      const theme = THEMES[index];
+      const root = document.documentElement;
+      Object.entries(theme.vars).forEach(([key, value]) => {
+        root.style.setProperty(key, value);
+      });
+      localStorage.setItem("chat_theme_idx", index);
+
+      if (showNotification) {
+        themeToast.textContent = `Theme: ${theme.name}`;
+        themeToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          themeToast.classList.remove("show");
+        }, 1600);
+      }
+    }
+
+    themeBtn.addEventListener("click", () => {
+      currentThemeIndex = (currentThemeIndex + 1) % THEMES.length;
+      applyTheme(currentThemeIndex, true);
+    });
+
+    // === GENERATE FLYING BALLOONS & FLOATING FLOWERS ===
     function initRomanticDecor() {
-      // 1. Light Pink Balloons
       const balloonCount = 9;
       for (let i = 0; i < balloonCount; i++) {
         const b = document.createElement("div");
@@ -781,11 +963,10 @@
         romanticSky.appendChild(b);
       }
 
-      // 2. Soft Pink Blossoms / Flowers
       const flowerCount = 12;
       const flowerSVG = `
         <svg viewBox="0 0 32 32" width="100%" height="100%">
-          <g fill="#ff9ebb">
+          <g class="flower-petals">
             <ellipse cx="16" cy="7" rx="4.2" ry="6.5"/>
             <ellipse cx="16" cy="25" rx="4.2" ry="6.5"/>
             <ellipse cx="7" cy="16" rx="6.5" ry="4.2"/>
@@ -813,7 +994,7 @@
       }
     }
 
-    // Build PIN dots dynamically to match CONFIG.PASSCODE length
+    // === PASSCODE LOCK LOGIC ===
     function renderPinDots(isError = false) {
       pinDotsEl.innerHTML = "";
       for (let i = 0; i < CONFIG.PASSCODE.length; i++) {
@@ -892,7 +1073,7 @@
 
     lockBtn.addEventListener("click", lockApp);
 
-    // === AUTO-RESIZE TEXTAREA (ENTER = NEW LINE) ===
+    // === AUTO-RESIZE TEXTAREA ===
     function autoResizeInput() {
       msgInput.style.height = "auto";
       msgInput.style.height = Math.min(msgInput.scrollHeight, 120) + "px";
@@ -1213,7 +1394,8 @@
       fetchMessages();
     });
 
-    // Initialize lock screen and background animations on load
+    // Initialize saved theme, lock screen, and background animations
+    applyTheme(currentThemeIndex, false);
     renderPinDots();
     initRomanticDecor();
   </script>
