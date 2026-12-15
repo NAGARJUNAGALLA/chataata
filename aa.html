@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WhatsApp Mobile Clone</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #2b131d;
+    }
+
+    /* === PASSCODE LOCK SCREEN === */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      /* Replace "lock-bg.jpg" with your image filename in the same repository */
+      background:
+        linear-gradient(to bottom, rgba(26, 9, 17, 0.58) 0%, rgba(20, 7, 13, 0.78) 100%),
+        url("lock-bg.jpg") center / cover no-repeat;
+      color: #fceef3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 48px 24px 36px;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .lock-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .lock-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255, 117, 159, 0.22);
+      backdrop-filter: blur(8px);
+      color: #ff759f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .lock-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .lock-subtitle {
+      font-size: 2rem;
+      color: #ffdbe8;
+      margin-bottom: 26px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .pin-dots {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #f5c6d6;
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: #ff759f;
+      border-color: #ff759f;
+      transform: scale(1.1);
+    }
+
+    .pin-dot.error {
+      background: #ff4d6d;
+      border-color: #ff4d6d;
+    }
+
+    .lock-error {
+      height: 20px;
+      font-size: 2rem;
+      color: #ff8fa3;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake {
+      animation: shake 0.32s ease;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 74px);
+      gap: 16px 24px;
+      justify-content: center;
+    }
+
+    .key-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 214, 228, 0.2);
+      background: rgba(36, 13, 24, 0.48);
+      backdrop-filter: blur(8px);
+      color: #fceef3;
+      font-size: 2rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.1s ease;
+      user-select: none;
+    }
+
+    .key-btn:active {
+      background: rgba(255, 117, 159, 0.38);
+      transform: scale(0.94);
+    }
+
+    .key-btn.action {
+      background: rgba(36, 13, 24, 0.25);
+      border-color: transparent;
+      font-size: 2rem;
+      color: #ffdbe8;
+    }
+
+    /* === LOVE BIRDS ROMANTIC APP BACKGROUND === */
+    .app {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(255, 194, 214, 0.55) 0%, transparent 50%),
+        linear-gradient(160deg, #fff0f5 0%, #ffe3ec 48%, #ffd6e5 100%);
+    }
+
+    /* Subtle floral & heart doodle pattern overlay */
+    .app::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.38;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e87a9f' stroke-width='1.3'%3E%3Cpath d='M30 28c-3.5-4.5-10-3.5-11.5 1.5-1.5 5 4.5 9.5 11.5 14.5 7-5 13-9.5 11.5-14.5C40 24.5 33.5 23.5 30 28z'/%3E%3Ccircle cx='88' cy='34' r='3.5'/%3E%3Cpath d='M88 24v4M88 40v4M78 34h4M94 34h4M81 27l3 3M92 38l3 3M95 27l-3 3M84 38l-3 3'/%3E%3Cpath d='M82 86c-3-3.8-8.5-3-9.8 1.2-1.3 4.2 3.8 8 9.8 12.2 6-4.2 11.1-8 9.8-12.2-1.3-4.2-6.8-5-9.8-1.2z'/%3E%3Ccircle cx='34' cy='88' r='3'/%3E%3Cpath d='M34 79v4M34 93v4M25 88h4M39 88h4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+
+    /* === FLYING BALLOONS & FALLING FLOWERS LAYER === */
+    .romantic-sky {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Light Pink Balloon */
+    .balloon {
+      position: absolute;
+      bottom: -140px;
+      border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 182, 206, 0.72) 35%, rgba(244, 124, 164, 0.68) 100%);
+      box-shadow: inset -6px -10px 16px rgba(219, 88, 134, 0.25), 0 6px 14px rgba(235, 118, 158, 0.18);
+      animation: floatUp linear infinite;
+    }
+
+    /* Balloon Knot */
+    .balloon::before {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 7px solid rgba(240, 118, 160, 0.75);
+    }
+
+    /* Balloon String */
+    .balloon::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: 1.5px;
+      height: 58px;
+      background: linear-gradient(to bottom, rgba(219, 98, 140, 0.55), transparent);
+      transform-origin: top center;
+      animation: stringWave 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(-3deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.92;
+      }
+      50% {
+        transform: translateY(-55vh) translateX(18px) rotate(3deg);
+      }
+      90% {
+        opacity: 0.88;
+      }
+      100% {
+        transform: translateY(-122vh) translateX(-14px) rotate(-2deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes stringWave {
+      0% { transform: rotate(-6deg); }
+      100% { transform: rotate(6deg); }
+    }
+
+    /* Floating Pink Flowers */
+    .flower {
+      position: absolute;
+      top: -60px;
+      pointer-events: none;
+      opacity: 0.85;
+      animation: driftFlower linear infinite;
+      filter: drop-shadow(0 2px 4px rgba(219, 94, 138, 0.2));
+    }
+
+    @keyframes driftFlower {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.88;
+      }
+      50% {
+        transform: translateY(52vh) translateX(26px) rotate(180deg) scale(1);
+      }
+      88% {
+        opacity: 0.82;
+      }
+      100% {
+        transform: translateY(112vh) translateX(-20px) rotate(360deg) scale(0.92);
+        opacity: 0;
+      }
+    }
+
+    /* === HEADER === */
+    .header {
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(90deg, #d84b7a 0%, #e66791 100%);
+      color: #ffffff;
+      height: 58px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(184, 55, 98, 0.24);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ffe3ec;
+      color: #d84b7a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .chat-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .chat-title {
+      font-size: 2rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-status {
+      font-size: 2rem;
+      color: #ffe3ec;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .name-input {
+      background: rgba(255, 255, 255, 0.22);
+      border: none;
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 14px;
+      width: 96px;
+      font-size: 2rem;
+      outline: none;
+    }
+    .name-input::placeholder { color: #ffe3ec; }
+
+    /* === CHAT AREA === */
+    .chat {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      padding: 12px 10px 16px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* === MESSAGE ROW & SWIPE TO REPLY === */
+    .msg-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      touch-action: pan-y;
+    }
+
+    .msg-row.sent {
+      justify-content: flex-end;
+    }
+
+    .msg-row.received {
+      justify-content: flex-start;
+    }
+
+    .swipe-reply-icon {
+      position: absolute;
+      left: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(216, 75, 122, 0.35);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.6);
+      pointer-events: none;
+    }
+
+    .msg {
+      position: relative;
+      max-width: 82%;
+      padding: 7px 10px 6px;
+      border-radius: 12px;
+      font-size: 2rem;
+      line-height: 1.38;
+      word-wrap: break-word;
+      box-shadow: 0 1px 3px rgba(173, 66, 104, 0.14);
+      will-change: transform;
+      user-select: none;
+      backdrop-filter: blur(4px);
+    }
+
+    .msg.received {
+      background: rgba(255, 255, 255, 0.94);
+      border-top-left-radius: 2px;
+    }
+
+    .msg.sent {
+      background: rgba(255, 224, 235, 0.96);
+      border-top-right-radius: 2px;
+    }
+
+    .msg.has-media {
+      width: min(82%, 420px);
+    }
+
+    /* Quoted message inside bubble */
+    .quoted-msg {
+      background: rgba(216, 75, 122, 0.08);
+      border-left: 4px solid #e05684;
+      border-radius: 6px;
+      padding: 5px 8px;
+      margin-bottom: 5px;
+      font-size: 2rem;
+    }
+
+    .quoted-sender {
+      font-weight: 700;
+      color: #c93b6b;
+      font-size: 2rem;
+      margin-bottom: 1px;
+    }
+
+    .quoted-text {
+      color: #6d4c58;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: pre-wrap;
+    }
+
+    .sender {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #d84b7a;
+      margin-bottom: 2px;
+    }
+
+    .msg-text {
+      white-space: pre-wrap;
+      user-select: text;
+      color: #2b1820;
+    }
+
+    .msg-text a {
+      color: #c93b6b;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .msg-text a:hover { text-decoration: underline; }
+
+    .yt-box {
+      margin-top: 6px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000000;
+    }
+    .yt-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .msg-footer {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+    }
+
+    .time {
+      font-size: 0.68rem;
+      color: #8c6271;
+    }
+
+    .ticks {
+      font-size: 0.75rem;
+      color: #e05684;
+      line-height: 1;
+    }
+
+    /* === INPUT BAR & REPLY PREVIEW === */
+    .input-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 8px;
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .input-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      padding: 6px 12px;
+      box-shadow: 0 2px 6px rgba(184, 55, 98, 0.14);
+      min-width: 0;
+    }
+
+    .reply-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff0f5;
+      border-left: 4px solid #e05684;
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .reply-banner.active {
+      display: flex;
+    }
+
+    .reply-banner-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .reply-banner-sender {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #d84b7a;
+    }
+
+    .reply-banner-text {
+      font-size: 2rem;
+      color: #6d4c58;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reply-close-btn {
+      background: none;
+      border: none;
+      color: #8c6271;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      flex-shrink: 0;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .pill-icon {
+      color: #d84b7a;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin-bottom: 5px;
+    }
+
+    .input-row textarea {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 2rem;
+      line-height: 1.35;
+      padding: 5px 2px;
+      background: transparent;
+      color: #2b1820;
+      resize: none;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .send-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #e66791 0%, #d84b7a 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(216, 75, 122, 0.35);
+    }
+    .send-btn:active { transform: scale(0.95); }
+    .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+  <!-- PASSCODE LOCK SCREEN -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-top">
+      <div class="lock-badge">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+      </div>
+      <div class="lock-title">Chat Locked</div>
+      <div class="lock-subtitle"></div>
+      <div id="pinDots" class="pin-dots"></div>
+      <div id="lockError" class="lock-error"></div>
+    </div>
+
+    <div class="keypad" id="keypad">
+      <button type="button" class="key-btn" data-key="1">1</button>
+      <button type="button" class="key-btn" data-key="2">2</button>
+      <button type="button" class="key-btn" data-key="3">3</button>
+      <button type="button" class="key-btn" data-key="4">4</button>
+      <button type="button" class="key-btn" data-key="5">5</button>
+      <button type="button" class="key-btn" data-key="6">6</button>
+      <button type="button" class="key-btn" data-key="7">7</button>
+      <button type="button" class="key-btn" data-key="8">8</button>
+      <button type="button" class="key-btn" data-key="9">9</button>
+      <button type="button" class="key-btn action" data-key="clear">Clear</button>
+      <button type="button" class="key-btn" data-key="0">0</button>
+      <button type="button" class="key-btn action" data-key="back" aria-label="Backspace">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" />
+          <line x1="18" y1="9" x2="12" y2="15" />
+          <line x1="12" y1="9" x2="18" y2="15" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- WHATSAPP MOBILE UI -->
+  <div class="app">
+    <!-- ROMANTIC ANIMATED BACKGROUND (BALLOONS & FLOWERS) -->
+    <div id="romanticSky" class="romantic-sky" aria-hidden="true"></div>
+
+    <header class="header">
+      <div class="header-left">
+        <button class="icon-btn" type="button" aria-label="Back">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <div class="avatar">❤️</div>
+        <div class="chat-meta">
+          <div class="chat-title">A & A</div>
+          <div class="chat-status"></div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <input id="username" class="name-input" type="text" placeholder="Your name" value="Alex" />
+        <button id="lockBtn" class="icon-btn" type="button" title="Lock chat" aria-label="Lock chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="chat" class="chat"></main>
+
+    <form id="chatForm" class="input-bar">
+      <div class="input-container">
+        <div id="replyBanner" class="reply-banner">
+          <div class="reply-banner-content">
+            <div id="replyBannerSender" class="reply-banner-sender"></div>
+            <div id="replyBannerText" class="reply-banner-text"></div>
+          </div>
+          <button id="cancelReplyBtn" class="reply-close-btn" type="button" aria-label="Cancel reply">×</button>
+        </div>
+
+        <div class="input-row">
+          <span class="pill-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </span>
+          <textarea id="msgInput" rows="1" placeholder="Message" autocomplete="off" required></textarea>
+        </div>
+      </div>
+
+      <button id="sendBtn" class="send-btn" type="submit" aria-label="Send">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <script>
+    // === REPLACE THESE WITH YOUR OWN VALUES ===
+    const CONFIG = {
+      PASSCODE: "1988",                   // Numeric passcode (any length)
+      FORM_ID: "1FAIpQLSeesL-clpqKrzp30aD4l9lMy7iQCfYteVrGxwxHiicHbTbojQ",
+      ENTRY_USER: "entry.2105138594",
+      ENTRY_MSG: "entry.1510662603",
+      SHEET_ID: "1FITRE7qnsBb84siW25_RjfqdWd32G66r6Xjpl8OwMYY",
+      POLL_MS: 3000
+    };
+
+    const lockScreen = document.getElementById("lockScreen");
+    const pinDotsEl = document.getElementById("pinDots");
+    const lockErrorEl = document.getElementById("lockError");
+    const keypadEl = document.getElementById("keypad");
+    const lockBtn = document.getElementById("lockBtn");
+    const romanticSky = document.getElementById("romanticSky");
+
+    const chatEl = document.getElementById("chat");
+    const formEl = document.getElementById("chatForm");
+    const msgInput = document.getElementById("msgInput");
+    const userInput = document.getElementById("username");
+    const sendBtn = document.getElementById("sendBtn");
+
+    const replyBanner = document.getElementById("replyBanner");
+    const replyBannerSender = document.getElementById("replyBannerSender");
+    const replyBannerText = document.getElementById("replyBannerText");
+    const cancelReplyBtn = document.getElementById("cancelReplyBtn");
+
+    let enteredPin = "";
+    let isUnlocked = false;
+    let renderedCount = 0;
+    let pollTimer = null;
+    let activeReply = null;
+
+    // === GENERATE LIGHT PINK FLYING BALLOONS & FLOATING FLOWERS ===
+    function initRomanticDecor() {
+      // 1. Light Pink Balloons
+      const balloonCount = 9;
+      for (let i = 0; i < balloonCount; i++) {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        const width = 34 + Math.random() * 24;
+        b.style.width = `${width}px`;
+        b.style.height = `${width * 1.22}px`;
+        b.style.left = `${4 + Math.random() * 88}%`;
+        b.style.animationDuration = `${14 + Math.random() * 12}s`;
+        b.style.animationDelay = `${-Math.random() * 20}s`;
+        romanticSky.appendChild(b);
+      }
+
+      // 2. Soft Pink Blossoms / Flowers
+      const flowerCount = 12;
+      const flowerSVG = `
+        <svg viewBox="0 0 32 32" width="100%" height="100%">
+          <g fill="#ff9ebb">
+            <ellipse cx="16" cy="7" rx="4.2" ry="6.5"/>
+            <ellipse cx="16" cy="25" rx="4.2" ry="6.5"/>
+            <ellipse cx="7" cy="16" rx="6.5" ry="4.2"/>
+            <ellipse cx="25" cy="16" rx="6.5" ry="4.2"/>
+            <ellipse cx="9.8" cy="9.8" rx="4.2" ry="6.2" transform="rotate(-45 9.8 9.8)"/>
+            <ellipse cx="22.2" cy="22.2" rx="4.2" ry="6.2" transform="rotate(-45 22.2 22.2)"/>
+            <ellipse cx="22.2" cy="9.8" rx="4.2" ry="6.2" transform="rotate(45 22.2 9.8)"/>
+            <ellipse cx="9.8" cy="22.2" rx="4.2" ry="6.2" transform="rotate(45 9.8 22.2)"/>
+          </g>
+          <circle cx="16" cy="16" r="3.6" fill="#ffd166"/>
+        </svg>
+      `;
+
+      for (let i = 0; i < flowerCount; i++) {
+        const f = document.createElement("div");
+        f.className = "flower";
+        const size = 18 + Math.random() * 14;
+        f.style.width = `${size}px`;
+        f.style.height = `${size}px`;
+        f.style.left = `${2 + Math.random() * 94}%`;
+        f.style.animationDuration = `${12 + Math.random() * 11}s`;
+        f.style.animationDelay = `${-Math.random() * 18}s`;
+        f.innerHTML = flowerSVG;
+        romanticSky.appendChild(f);
+      }
+    }
+
+    // Build PIN dots dynamically to match CONFIG.PASSCODE length
+    function renderPinDots(isError = false) {
+      pinDotsEl.innerHTML = "";
+      for (let i = 0; i < CONFIG.PASSCODE.length; i++) {
+        const dot = document.createElement("div");
+        dot.className = "pin-dot";
+        if (i < enteredPin.length) dot.classList.add(isError ? "error" : "filled");
+        pinDotsEl.appendChild(dot);
+      }
+    }
+
+    function unlockApp() {
+      isUnlocked = true;
+      enteredPin = "";
+      lockErrorEl.textContent = "";
+      lockScreen.classList.add("hidden");
+      fetchMessages();
+      if (!pollTimer) {
+        pollTimer = setInterval(fetchMessages, CONFIG.POLL_MS);
+      }
+    }
+
+    function lockApp() {
+      isUnlocked = false;
+      enteredPin = "";
+      lockErrorEl.textContent = "";
+      renderPinDots();
+      lockScreen.classList.remove("hidden");
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+
+    function handleKey(key) {
+      if (isUnlocked) return;
+      lockErrorEl.textContent = "";
+
+      if (key === "clear") {
+        enteredPin = "";
+      } else if (key === "back") {
+        enteredPin = enteredPin.slice(0, -1);
+      } else if (/^\d$/.test(key) && enteredPin.length < CONFIG.PASSCODE.length) {
+        enteredPin += key;
+      }
+
+      renderPinDots();
+
+      if (enteredPin.length === CONFIG.PASSCODE.length) {
+        if (enteredPin === CONFIG.PASSCODE) {
+          setTimeout(unlockApp, 120);
+        } else {
+          renderPinDots(true);
+          lockErrorEl.textContent = "Incorrect passcode";
+          pinDotsEl.classList.remove("shake");
+          void pinDotsEl.offsetWidth;
+          pinDotsEl.classList.add("shake");
+          setTimeout(() => {
+            enteredPin = "";
+            renderPinDots();
+          }, 420);
+        }
+      }
+    }
+
+    keypadEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-key]");
+      if (btn) handleKey(btn.dataset.key);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (isUnlocked) return;
+      if (/^\d$/.test(e.key)) handleKey(e.key);
+      else if (e.key === "Backspace") handleKey("back");
+      else if (e.key === "Escape") handleKey("clear");
+    });
+
+    lockBtn.addEventListener("click", lockApp);
+
+    // === AUTO-RESIZE TEXTAREA (ENTER = NEW LINE) ===
+    function autoResizeInput() {
+      msgInput.style.height = "auto";
+      msgInput.style.height = Math.min(msgInput.scrollHeight, 120) + "px";
+    }
+
+    msgInput.addEventListener("input", autoResizeInput);
+
+    msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.stopPropagation();
+      }
+    });
+
+    // === REPLY STATE MANAGEMENT ===
+    function setReply(sender, text) {
+      activeReply = {
+        sender,
+        text: text.replace(/\s+/g, " ").trim()
+      };
+      replyBannerSender.textContent = sender;
+      replyBannerText.textContent = activeReply.text;
+      replyBanner.classList.add("active");
+      msgInput.focus();
+    }
+
+    function clearReply() {
+      activeReply = null;
+      replyBanner.classList.remove("active");
+      replyBannerSender.textContent = "";
+      replyBannerText.textContent = "";
+    }
+
+    cancelReplyBtn.addEventListener("click", clearReply);
+
+    function encodeMessageWithReply(message, reply) {
+      if (!reply) return message;
+      const safeSender = reply.sender.replace(/[|⟦⟧\n\r]/g, " ").trim();
+      const safeSnippet = reply.text.replace(/[|⟦⟧\n\r]/g, " ").trim().slice(0, 120);
+      return `⟦reply:${safeSender}|${safeSnippet}⟧\n${message}`;
+    }
+
+    function parseReplyFromMessage(rawText) {
+      const match = rawText.match(/^⟦reply:([^|]+)\|([^\n⟧]*)⟧\n?([\s\S]*)$/);
+      if (match) {
+        return {
+          replySender: match[1],
+          replyText: match[2],
+          bodyText: match[3]
+        };
+      }
+      return {
+        replySender: null,
+        replyText: null,
+        bodyText: rawText
+      };
+    }
+
+    // === SWIPE RIGHT TO REPLY ===
+    function attachSwipeToReply(rowEl, bubbleEl, iconEl, sender, cleanBodyText) {
+      let startX = 0;
+      let startY = 0;
+      let currentX = 0;
+      let isSwiping = false;
+      let isScrolling = false;
+      const TRIGGER_THRESHOLD = 55;
+      const MAX_DRAG = 80;
+
+      rowEl.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        currentX = 0;
+        isSwiping = false;
+        isScrolling = false;
+        bubbleEl.style.transition = "none";
+        iconEl.style.transition = "none";
+      }, { passive: true });
+
+      rowEl.addEventListener("touchmove", (e) => {
+        if (isScrolling || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+
+        if (!isSwiping) {
+          if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+            isScrolling = true;
+            return;
+          }
+          if (dx > 8) {
+            isSwiping = true;
+          } else {
+            return;
+          }
+        }
+
+        if (isSwiping) {
+          currentX = dx <= TRIGGER_THRESHOLD
+            ? dx
+            : TRIGGER_THRESHOLD + (dx - TRIGGER_THRESHOLD) * 0.3;
+          currentX = Math.max(0, Math.min(currentX, MAX_DRAG));
+
+          bubbleEl.style.transform = `translateX(${currentX}px)`;
+          const progress = Math.min(currentX / TRIGGER_THRESHOLD, 1);
+          iconEl.style.opacity = progress;
+          iconEl.style.transform = `scale(${0.6 + progress * 0.4})`;
+        }
+      }, { passive: true });
+
+      const finishSwipe = () => {
+        if (!isSwiping) return;
+        bubbleEl.style.transition = "transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1)";
+        iconEl.style.transition = "opacity 0.2s ease, transform 0.2s ease";
+        bubbleEl.style.transform = "translateX(0)";
+        iconEl.style.opacity = "0";
+        iconEl.style.transform = "scale(0.6)";
+
+        if (currentX >= TRIGGER_THRESHOLD) {
+          if (navigator.vibrate) navigator.vibrate(15);
+          setReply(sender, cleanBodyText);
+        }
+
+        isSwiping = false;
+        currentX = 0;
+      };
+
+      rowEl.addEventListener("touchend", finishSwipe);
+      rowEl.addEventListener("touchcancel", finishSwipe);
+
+      bubbleEl.addEventListener("dblclick", () => {
+        setReply(sender, cleanBodyText);
+      });
+    }
+
+    // === CHAT LOGIC ===
+    function getYouTubeId(text) {
+      const match = text.match(
+        /(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i
+      );
+      return match ? match[1] : null;
+    }
+
+    function buildMessageText(text) {
+      const container = document.createElement("div");
+      container.className = "msg-text";
+      const parts = text.split(/(https?:\/\/[^\s]+)/g);
+
+      parts.forEach((part) => {
+        if (/^https?:\/\/[^\s]+$/.test(part)) {
+          const link = document.createElement("a");
+          link.href = part;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = part;
+          container.appendChild(link);
+        } else if (part) {
+          container.appendChild(document.createTextNode(part));
+        }
+      });
+
+      return container;
+    }
+
+    async function fetchMessages() {
+      if (!isUnlocked) return;
+      const url = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:json&t=${Date.now()}`;
+
+      try {
+        const res = await fetch(url);
+        const text = await res.text();
+        const json = JSON.parse(text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1));
+        const rows = json.table?.rows || [];
+
+        if (rows.length <= renderedCount) return;
+
+        const currentUser = userInput.value.trim().toLowerCase();
+
+        for (let i = renderedCount; i < rows.length; i++) {
+          const cells = rows[i].c;
+          if (!cells) continue;
+
+          const timestamp = cells[0]?.f || "";
+          const sender = cells[1]?.v || "Anonymous";
+          const message = String(cells[2]?.v || "");
+
+          appendMessage(sender, message, timestamp, sender.trim().toLowerCase() === currentUser);
+        }
+
+        renderedCount = rows.length;
+        chatEl.scrollTop = chatEl.scrollHeight;
+      } catch (err) {
+        console.error("Failed to fetch sheet:", err);
+      }
+    }
+
+    function appendMessage(sender, rawText, timestamp, isMine) {
+      const { replySender, replyText, bodyText } = parseReplyFromMessage(rawText);
+      const ytId = getYouTubeId(bodyText);
+
+      const row = document.createElement("div");
+      row.className = `msg-row ${isMine ? "sent" : "received"}`;
+
+      const swipeIcon = document.createElement("div");
+      swipeIcon.className = "swipe-reply-icon";
+      swipeIcon.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 17 4 12 9 7"></polyline>
+          <path d="M20 18v-2a4 4 0 0 0-4-4H4"></path>
+        </svg>
+      `;
+      row.appendChild(swipeIcon);
+
+      const bubble = document.createElement("div");
+      bubble.className = `msg ${isMine ? "sent" : "received"}${ytId ? " has-media" : ""}`;
+
+      if (!isMine) {
+        const senderEl = document.createElement("div");
+        senderEl.className = "sender";
+        senderEl.textContent = sender;
+        bubble.appendChild(senderEl);
+      }
+
+      if (replySender !== null) {
+        const quotedBox = document.createElement("div");
+        quotedBox.className = "quoted-msg";
+
+        const qSender = document.createElement("div");
+        qSender.className = "quoted-sender";
+        qSender.textContent = replySender;
+
+        const qText = document.createElement("div");
+        qText.className = "quoted-text";
+        qText.textContent = replyText;
+
+        quotedBox.appendChild(qSender);
+        quotedBox.appendChild(qText);
+        bubble.appendChild(quotedBox);
+      }
+
+      bubble.appendChild(buildMessageText(bodyText));
+
+      if (ytId) {
+        const ytBox = document.createElement("div");
+        ytBox.className = "yt-box";
+
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube.com/embed/${ytId}`;
+        iframe.title = "YouTube video player";
+        iframe.loading = "lazy";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+
+        ytBox.appendChild(iframe);
+        bubble.appendChild(ytBox);
+      }
+
+      const footer = document.createElement("div");
+      footer.className = "msg-footer";
+
+      const timeEl = document.createElement("span");
+      timeEl.className = "time";
+      timeEl.textContent = timestamp.includes(" ") ? timestamp.split(" ")[1] : timestamp;
+      footer.appendChild(timeEl);
+
+      if (isMine) {
+        const ticks = document.createElement("span");
+        ticks.className = "ticks";
+        ticks.textContent = "✓✓";
+        footer.appendChild(ticks);
+      }
+
+      bubble.appendChild(footer);
+      row.appendChild(bubble);
+      chatEl.appendChild(row);
+
+      attachSwipeToReply(row, bubble, swipeIcon, sender, bodyText);
+    }
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isUnlocked) return;
+
+      const sender = userInput.value.trim() || "Anonymous";
+      const rawMessage = msgInput.value.trim();
+      if (!rawMessage) return;
+
+      const finalPayload = encodeMessageWithReply(rawMessage, activeReply);
+
+      sendBtn.disabled = true;
+      msgInput.value = "";
+      autoResizeInput();
+      clearReply();
+
+      const body = new URLSearchParams();
+      body.append(CONFIG.ENTRY_USER, sender);
+      body.append(CONFIG.ENTRY_MSG, finalPayload);
+
+      try {
+        await fetch(`https://docs.google.com/forms/d/e/${CONFIG.FORM_ID}/formResponse`, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString()
+        });
+
+        setTimeout(fetchMessages, 1000);
+      } catch (err) {
+        console.error("Failed to send message:", err);
+      } finally {
+        sendBtn.disabled = false;
+        msgInput.focus();
+      }
+    });
+
+    userInput.addEventListener("change", () => {
+      if (!isUnlocked) return;
+      chatEl.innerHTML = "";
+      renderedCount = 0;
+      fetchMessages();
+    });
+
+    // Initialize lock screen and background animations on load
+    renderPinDots();
+    initRomanticDecor();
+  </script>
+</body>
+</html>
