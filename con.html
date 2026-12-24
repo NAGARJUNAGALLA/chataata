@@ -154,30 +154,25 @@
     </header>
 
     <div class="controls">
-      <button onclick="loadSheet(false)">Show All</button>
-      <button class="secondary" onclick="loadSheet(true)">Play Drama</button>
+      <button onclick="loadSheet(true)">Replay Drama</button>
+      <button class="secondary" onclick="loadSheet(false)">Show All</button>
     </div>
 
-    <div class="status" id="status">Loading script...</div>
+    <div class="status" id="status">Loading drama...</div>
     <div class="stage" id="stage"></div>
   </div>
 
   <script>
-    // ==========================================
-    // ADD YOUR GOOGLE SHEET ID BELOW
-    // ==========================================
     const SHEET_ID = "1FITRE7qnsBb84siW25_RjfqdWd32G66r6Xjpl8OwMYY";
     const SHEET_NAME = "Sheet1";
 
     let playTimer = null;
 
-    // Distinct colors assigned automatically to each character/speaker
     const speakerColors = [
       "#ff5c77", "#4da6ff", "#4ade80", "#facc15",
       "#c084fc", "#fb923c", "#2dd4bf", "#f472b6"
     ];
 
-    // Proper CSV parser (handles commas and quotes inside messages)
     function parseCSV(text) {
       const rows = [];
       let row = [];
@@ -221,11 +216,6 @@
       const statusEl = document.getElementById("status");
       const stageEl = document.getElementById("stage");
 
-      if (!SHEET_ID || SHEET_ID === "YOUR_SHEET_ID_HERE") {
-        statusEl.textContent = 'Please replace "YOUR_SHEET_ID_HERE" in the code with your actual Google Sheet ID.';
-        return;
-      }
-
       stageEl.innerHTML = "";
       statusEl.textContent = "Loading script from Google Sheets...";
 
@@ -233,17 +223,16 @@
 
       try {
         const res = await fetch(url);
-        if (!res.ok) throw new Error("Could not fetch sheet. Check Sheet ID and sharing permissions (Anyone with the link).");
+        if (!res.ok) throw new Error("Could not fetch sheet. Check sharing permissions (Anyone with the link).");
 
         const csvText = await res.text();
         const rows = parseCSV(csvText);
 
         if (rows.length < 2) {
-          statusEl.textContent = "No dialogue rows found in the sheet.";
+          statusEl.textContent = "No dialogue rows found in Sheet1.";
           return;
         }
 
-        // Skip header row (Timestamp, Name, Message)
         const dataRows = rows.slice(1).filter(r => r[1] || r[2]);
         const speakerMap = new Map();
 
@@ -302,8 +291,8 @@
       }
     }
 
-    // Auto-load conversation when the page opens
-    window.addEventListener("DOMContentLoaded", () => loadSheet(false));
+    // Start the drama conversation directly on load
+    window.addEventListener("DOMContentLoaded", () => loadSheet(true));
   </script>
 </body>
 </html>
