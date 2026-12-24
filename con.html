@@ -3,175 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Drama Conversation Viewer</title>
+  <title>The Drama Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f1117;
-      --panel: #181b25;
-      --text: #eef1f7;
-      --muted: #8f96ab;
-      --accent: #ff5c77;
-      --border: #2a2f40;
+      --desk: #1e1916;
+      --cover: #3b261d;
+      --page: #f7f0e1;
+      --page-edge: #e5d8be;
+      --ink: #2b211a;
+      --muted: #6e5a49;
+      --accent: #8c2d2d;
+      --gold: #b38b4d;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: "Lora", Georgia, serif;
+      background: radial-gradient(circle at top, #2f2621 0%, var(--desk) 70%);
+      color: var(--ink);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 16px;
+      justify-content: center;
+      padding: 24px 14px;
     }
 
-    .container {
+    .book-wrapper {
       width: 100%;
       max-width: 760px;
     }
 
-    header {
+    .book-frame {
+      background: var(--cover);
+      padding: 14px;
+      border-radius: 10px 16px 16px 10px;
+      box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.55),
+        inset 6px 0 12px rgba(0, 0, 0, 0.45);
+      border-left: 10px solid #261710;
+    }
+
+    .page {
+      background:
+        linear-gradient(to right, rgba(110, 90, 73, 0.18) 0%, transparent 6%, transparent 94%, rgba(110, 90, 73, 0.12) 100%),
+        var(--page);
+      min-height: 540px;
+      border-radius: 4px 8px 8px 4px;
+      padding: 36px 40px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--page-edge);
+      box-shadow: inset 0 0 28px rgba(139, 108, 72, 0.12);
+      position: relative;
+    }
+
+    .page-header {
       text-align: center;
-      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(179, 139, 77, 0.45);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
     }
 
-    header h1 {
-      font-size: 1.7rem;
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
+    .page-header .chapter {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
     }
 
-    header p {
+    .page-header h1 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.55rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: fadePage 0.4s ease;
+    }
+
+    @keyframes fadePage {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .entry {
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(110, 90, 73, 0.25);
+    }
+
+    .entry:last-child {
+      border-bottom: none;
+    }
+
+    .entry-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .speaker {
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .timestamp {
+      font-size: 0.76rem;
+      font-style: italic;
       color: var(--muted);
-      font-size: 0.9rem;
+    }
+
+    .dialogue {
+      font-size: 1.04rem;
+      line-height: 1.72;
+      white-space: pre-wrap;
+      padding-left: 12px;
+      border-left: 2px solid rgba(179, 139, 77, 0.55);
+    }
+
+    .dialogue::before { content: "“"; color: var(--gold); font-weight: 600; margin-right: 2px; }
+    .dialogue::after  { content: "”"; color: var(--gold); font-weight: 600; margin-left: 2px; }
+
+    .status {
+      text-align: center;
+      color: var(--muted);
+      font-style: italic;
+      margin: auto 0;
+      font-size: 1rem;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(179, 139, 77, 0.4);
+      padding-top: 14px;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .page-num {
+      font-family: "Cinzel", Georgia, serif;
+      letter-spacing: 1.5px;
+      color: var(--ink);
+      font-weight: 600;
     }
 
     .controls {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-top: 18px;
     }
 
     button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 600;
+      font-family: "Cinzel", Georgia, serif;
+      background: #4e3427;
+      color: #f7f0e1;
+      border: 1px solid var(--gold);
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
       cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.1s ease;
+      transition: background 0.2s ease, opacity 0.2s ease;
     }
 
-    button:hover { opacity: 0.9; }
-    button:active { transform: scale(0.98); }
-    button.secondary {
-      background: #262b3d;
-      color: var(--text);
-    }
+    button:hover:not(:disabled) { background: var(--accent); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.active { background: var(--accent); }
 
-    .status {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-      min-height: 20px;
-    }
-
-    .stage {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-height: 240px;
-    }
-
-    .line {
-      display: flex;
-      flex-direction: column;
-      max-width: 82%;
-      padding: 12px 15px;
-      border-radius: 14px;
-      background: #222636;
-      border-left: 4px solid var(--accent);
-      animation: fadeInUp 0.35s ease forwards;
-      opacity: 0;
-      transform: translateY(10px);
-    }
-
-    .line.right {
-      align-self: flex-end;
-      border-left: none;
-      border-right: 4px solid #4da6ff;
-      background: #1d2738;
-    }
-
-    .meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 6px;
-      font-size: 0.8rem;
-    }
-
-    .speaker {
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
-    .timestamp {
-      color: var(--muted);
-      font-size: 0.75rem;
-    }
-
-    .dialogue {
-      font-size: 1rem;
-      line-height: 1.5;
-      white-space: pre-wrap;
-    }
-
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    @media (max-width: 600px) {
+      .page { padding: 26px 22px 20px; min-height: 460px; }
+      .page-header h1 { font-size: 1.3rem; }
+      .dialogue { font-size: 0.96rem; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Drama Conversation Viewer</h1>
-      <p>Live script from <strong>Google Sheets (Sheet1)</strong></p>
-    </header>
+  <div class="book-wrapper">
+    <div class="book-frame">
+      <div class="page">
+        <div class="page-header">
+          <div class="chapter" id="chapterLabel">Prologue</div>
+          <h1>The Drama Chronicle</h1>
+        </div>
 
-    <div class="controls">
-      <button onclick="loadSheet(true)">Replay Drama</button>
-      <button class="secondary" onclick="loadSheet(false)">Show All</button>
+        <div class="content" id="pageContent">
+          <div class="status">Opening the book and loading script from Sheet1...</div>
+        </div>
+
+        <div class="page-footer">
+          <span id="leftFooter">Act I</span>
+          <span class="page-num" id="pageNumber">—</span>
+          <span id="rightFooter">Sheet1</span>
+        </div>
+      </div>
     </div>
 
-    <div class="status" id="status">Loading drama...</div>
-    <div class="stage" id="stage"></div>
+    <div class="controls">
+      <button id="prevBtn" onclick="changePage(-1)" disabled>← Previous</button>
+      <button id="autoBtn" onclick="toggleAutoRead()">Auto-Read</button>
+      <button id="allBtn" onclick="toggleViewAll()">Read Full Scroll</button>
+      <button id="nextBtn" onclick="changePage(1)" disabled>Next →</button>
+    </div>
   </div>
 
   <script>
     const SHEET_ID = "1FITRE7qnsBb84siW25_RjfqdWd32G66r6Xjpl8OwMYY";
     const SHEET_NAME = "Sheet1";
-
-    let playTimer = null;
+    const LINES_PER_PAGE = 5;
 
     const speakerColors = [
-      "#ff5c77", "#4da6ff", "#4ade80", "#facc15",
-      "#c084fc", "#fb923c", "#2dd4bf", "#f472b6"
+      "#8c2d2d", "#1f4e79", "#2e6b4e", "#6b3fa0",
+      "#9e4d1f", "#1b6b6b", "#7a2c5f", "#4f5d2f"
     ];
+
+    let allRows = [];
+    let speakerColorMap = new Map();
+    let currentPage = 0;
+    let totalPages = 0;
+    let autoTimer = null;
+    let fullScrollMode = false;
 
     function parseCSV(text) {
       const rows = [];
@@ -211,88 +283,141 @@
       return rows;
     }
 
-    async function loadSheet(dramaMode) {
-      clearInterval(playTimer);
-      const statusEl = document.getElementById("status");
-      const stageEl = document.getElementById("stage");
+    function getSpeakerColor(name) {
+      if (!speakerColorMap.has(name)) {
+        const color = speakerColors[speakerColorMap.size % speakerColors.length];
+        speakerColorMap.set(name, color);
+      }
+      return speakerColorMap.get(name);
+    }
 
-      stageEl.innerHTML = "";
-      statusEl.textContent = "Loading script from Google Sheets...";
+    function buildEntry(row) {
+      const [timestamp = "", name = "Unknown", message = ""] = row;
+      const color = getSpeakerColor(name);
 
+      const div = document.createElement("div");
+      div.className = "entry";
+      div.innerHTML = `
+        <div class="entry-meta">
+          <span class="speaker" style="color: ${color};"></span>
+          <span class="timestamp"></span>
+        </div>
+        <div class="dialogue"></div>
+      `;
+      div.querySelector(".speaker").textContent = name;
+      div.querySelector(".timestamp").textContent = timestamp;
+      div.querySelector(".dialogue").textContent = message;
+      return div;
+    }
+
+    function renderBook() {
+      const contentEl = document.getElementById("pageContent");
+      const chapterEl = document.getElementById("chapterLabel");
+      const pageNumEl = document.getElementById("pageNumber");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      contentEl.innerHTML = "";
+      contentEl.style.animation = "none";
+      void contentEl.offsetWidth;
+      contentEl.style.animation = "fadePage 0.4s ease";
+
+      if (fullScrollMode) {
+        chapterEl.textContent = "Complete Edition";
+        pageNumEl.textContent = `${allRows.length} Lines`;
+        allRows.forEach(row => contentEl.appendChild(buildEntry(row)));
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+
+      const start = currentPage * LINES_PER_PAGE;
+      const slice = allRows.slice(start, start + LINES_PER_PAGE);
+
+      chapterEl.textContent = `Chapter ${currentPage + 1}`;
+      pageNumEl.textContent = `Page ${currentPage + 1} of ${totalPages}`;
+
+      slice.forEach(row => contentEl.appendChild(buildEntry(row)));
+
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage >= totalPages - 1;
+    }
+
+    function changePage(step) {
+      const next = currentPage + step;
+      if (next >= 0 && next < totalPages) {
+        currentPage = next;
+        renderBook();
+      }
+    }
+
+    function toggleAutoRead() {
+      const btn = document.getElementById("autoBtn");
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        btn.classList.remove("active");
+        btn.textContent = "Auto-Read";
+        return;
+      }
+
+      if (fullScrollMode) toggleViewAll();
+
+      btn.classList.add("active");
+      btn.textContent = "Pause";
+
+      autoTimer = setInterval(() => {
+        if (currentPage < totalPages - 1) {
+          currentPage++;
+          renderBook();
+        } else {
+          toggleAutoRead();
+        }
+      }, 4500);
+    }
+
+    function toggleViewAll() {
+      fullScrollMode = !fullScrollMode;
+      const btn = document.getElementById("allBtn");
+      btn.classList.toggle("active", fullScrollMode);
+      btn.textContent = fullScrollMode ? "Back to Pages" : "Read Full Scroll";
+      if (fullScrollMode && autoTimer) toggleAutoRead();
+      renderBook();
+    }
+
+    async function loadBook() {
+      const contentEl = document.getElementById("pageContent");
       const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(SHEET_ID)}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
 
       try {
         const res = await fetch(url);
-        if (!res.ok) throw new Error("Could not fetch sheet. Check sharing permissions (Anyone with the link).");
+        if (!res.ok) throw new Error("Could not fetch sheet. Ensure sharing is set to 'Anyone with the link'.");
 
         const csvText = await res.text();
         const rows = parseCSV(csvText);
 
         if (rows.length < 2) {
-          statusEl.textContent = "No dialogue rows found in Sheet1.";
+          contentEl.innerHTML = `<div class="status">No dialogue rows found in Sheet1.</div>`;
           return;
         }
 
-        const dataRows = rows.slice(1).filter(r => r[1] || r[2]);
-        const speakerMap = new Map();
-
-        const renderLine = (row) => {
-          const [timestamp = "", name = "Unknown", message = ""] = row;
-
-          if (!speakerMap.has(name)) {
-            const idx = speakerMap.size;
-            speakerMap.set(name, {
-              color: speakerColors[idx % speakerColors.length],
-              side: idx % 2 === 1 ? "right" : "left"
-            });
-          }
-
-          const { color, side } = speakerMap.get(name);
-          const card = document.createElement("div");
-          card.className = `line ${side}`;
-          card.style.borderColor = color;
-
-          card.innerHTML = `
-            <div class="meta">
-              <span class="speaker" style="color: ${color};"></span>
-              <span class="timestamp"></span>
-            </div>
-            <div class="dialogue"></div>
-          `;
-
-          card.querySelector(".speaker").textContent = name;
-          card.querySelector(".timestamp").textContent = timestamp;
-          card.querySelector(".dialogue").textContent = message;
-
-          stageEl.appendChild(card);
-          card.scrollIntoView({ behavior: "smooth", block: "end" });
-        };
-
-        if (!dramaMode) {
-          dataRows.forEach(renderLine);
-          statusEl.textContent = `Showing ${dataRows.length} lines.`;
-        } else {
-          let index = 0;
-          renderLine(dataRows[index++]);
-          statusEl.textContent = `Playing drama (${index} / ${dataRows.length})...`;
-
-          playTimer = setInterval(() => {
-            if (index >= dataRows.length) {
-              clearInterval(playTimer);
-              statusEl.textContent = `Scene complete — ${dataRows.length} lines.`;
-              return;
-            }
-            renderLine(dataRows[index++]);
-            statusEl.textContent = `Playing drama (${index} / ${dataRows.length})...`;
-          }, 1600);
-        }
+        allRows = rows.slice(1).filter(r => r[1] || r[2]);
+        totalPages = Math.ceil(allRows.length / LINES_PER_PAGE);
+        currentPage = 0;
+        renderBook();
       } catch (err) {
-        statusEl.textContent = `Error: ${err.message}`;
+        contentEl.innerHTML = `<div class="status">Error: ${err.message}</div>`;
       }
     }
 
-    // Start the drama conversation directly on load
-    window.addEventListener("DOMContentLoaded", () => loadSheet(true));
+    // Keyboard arrow support for turning pages
+    document.addEventListener("keydown", (e) => {
+      if (fullScrollMode) return;
+      if (e.key === "ArrowRight") changePage(1);
+      if (e.key === "ArrowLeft") changePage(-1);
+    });
+
+    window.addEventListener("DOMContentLoaded", loadBook);
   </script>
 </body>
 </html>
