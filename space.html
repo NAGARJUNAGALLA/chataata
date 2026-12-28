@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enjoy Your Space</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0b0b0d;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Full-screen background image (hidden initially) */
+    .bg-image {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      animation: revealImage 1.4s cubic-bezier(0.22, 1, 0.36, 1) 2.6s forwards;
+    }
+
+    /* Intro text overlay */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0b0b0d;
+      z-index: 2;
+      animation: fadeOutOverlay 1s ease 2.4s forwards;
+      pointer-events: none;
+    }
+
+    .intro-text {
+      color: #f5f5f7;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-align: center;
+      padding: 0 20px;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: textInOut 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes textInOut {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+        letter-spacing: 0.14em;
+      }
+      35% {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 0.06em;
+      }
+      75% {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 0.06em;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-12px);
+        letter-spacing: 0.04em;
+      }
+    }
+
+    @keyframes fadeOutOverlay {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    @keyframes revealImage {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro Animation -->
+  <div class="intro-overlay">
+    <h1 class="intro-text">Enjoy Your Space</h1>
+  </div>
+
+  <!-- Image from the same GitHub folder -->
+  <img src="lock-bg.jpg" alt="Background" class="bg-image" />
+
+</body>
+</html>
