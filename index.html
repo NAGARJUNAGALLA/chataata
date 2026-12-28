@@ -43,15 +43,17 @@
       pointer-events: none;
     }
 
-    /* Centered text container */
-    .text-wrapper {
+    /* Centered content container */
+    .content-wrapper {
       position: fixed;
       inset: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 28px;
+      padding: 0 20px;
       z-index: 3;
-      pointer-events: none;
     }
 
     .hero-text {
@@ -60,11 +62,36 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       text-align: center;
-      padding: 0 20px;
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
       opacity: 0;
       transform: translateY(20px);
       animation: revealText 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Glass-style Google Form button */
+    .message-btn {
+      display: inline-block;
+      padding: 14px 32px;
+      color: #f5f5f7;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: revealButton 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .message-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(255, 255, 255, 0.7);
+      transform: translateY(-2px);
     }
 
     @keyframes revealImage {
@@ -92,6 +119,13 @@
         letter-spacing: 0.06em;
       }
     }
+
+    @keyframes revealButton {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
   </style>
 </head>
 <body>
@@ -102,9 +136,18 @@
   <!-- Subtle dark overlay for readability -->
   <div class="scrim"></div>
 
-  <!-- Text that animates in and stays -->
-  <div class="text-wrapper">
-    <h1 class="hero-text">This Link is temporarily diabled for giving you space and enjoy yourself.  It will be enabled on 30-Dec-2026. </h1>
+  <!-- Text and Button -->
+  <div class="content-wrapper">
+    <h1 class="hero-text">Enjoy Your Space</h1>
+    <a
+      href="https://forms.gle/ZnzVsxYzS8D3dQUX8"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="message-btn"
+    >
+      Leave a Message
+    </a>
   </div>
+
 </body>
 </html>
