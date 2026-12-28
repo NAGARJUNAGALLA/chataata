@@ -19,7 +19,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* Full-screen background image (hidden initially) */
+    /* Full-screen background image */
     .bg-image {
       position: fixed;
       inset: 0;
@@ -27,63 +27,44 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transform: scale(1.04);
-      animation: revealImage 1.4s cubic-bezier(0.22, 1, 0.36, 1) 2.6s forwards;
+      transform: scale(1.06);
+      animation: revealImage 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 1;
     }
 
-    /* Intro text overlay */
-    .intro-overlay {
+    /* Subtle dark tint so text remains readable */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      animation: fadeIn 1.4s ease forwards;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Centered text container */
+    .text-wrapper {
       position: fixed;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #0b0b0d;
-      z-index: 2;
-      animation: fadeOutOverlay 1s ease 2.4s forwards;
+      z-index: 3;
       pointer-events: none;
     }
 
-    .intro-text {
+    .hero-text {
       color: #f5f5f7;
       font-size: clamp(2rem, 6vw, 4.5rem);
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-align: center;
       padding: 0 20px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
       opacity: 0;
-      transform: translateY(18px);
-      animation: textInOut 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes textInOut {
-      0% {
-        opacity: 0;
-        transform: translateY(18px);
-        letter-spacing: 0.14em;
-      }
-      35% {
-        opacity: 1;
-        transform: translateY(0);
-        letter-spacing: 0.06em;
-      }
-      75% {
-        opacity: 1;
-        transform: translateY(0);
-        letter-spacing: 0.06em;
-      }
-      100% {
-        opacity: 0;
-        transform: translateY(-12px);
-        letter-spacing: 0.04em;
-      }
-    }
-
-    @keyframes fadeOutOverlay {
-      to {
-        opacity: 0;
-        visibility: hidden;
-      }
+      transform: translateY(20px);
+      animation: revealText 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes revealImage {
@@ -92,17 +73,39 @@
         transform: scale(1);
       }
     }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes revealText {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+        letter-spacing: 0.14em;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 0.06em;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Intro Animation -->
-  <div class="intro-overlay">
-    <h1 class="intro-text">Enjoy Your Space</h1>
-  </div>
-
-  <!-- Image from the same GitHub folder -->
+  <!-- Background Image -->
   <img src="lock-bg.jpg" alt="Background" class="bg-image" />
+
+  <!-- Subtle dark overlay for readability -->
+  <div class="scrim"></div>
+
+  <!-- Text that animates in and stays -->
+  <div class="text-wrapper">
+    <h1 class="hero-text">Enjoy Your Space</h1>
+  </div>
 
 </body>
 </html>
